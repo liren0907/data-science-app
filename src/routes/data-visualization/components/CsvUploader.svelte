@@ -3,9 +3,9 @@
   import { invoke } from "@tauri-apps/api/core";
   import { open } from "@tauri-apps/plugin-dialog";
 
-  import { csvDataStore, csvDataActions } from "../stores/csvDataStore.js";
-  import { fileStore, fileActions } from "../stores/fileStore.js";
-  import { uiStateActions } from "../stores/uiStateStore.js";
+  import { csvDataStore, csvDataActions } from "$stores/csvDataStore.js";
+  import { fileStore, fileActions } from "$stores/fileStore.js";
+  import { uiStateActions } from "$stores/uiStateStore.js";
 
   // Remove frontend parsing utilities - using Rust backend instead
   // import { parseCsvWithTypes, validateCsvFormat } from '../utils/csvParser.js';

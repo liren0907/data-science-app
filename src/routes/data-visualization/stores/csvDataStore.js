@@ -41,7 +41,7 @@ export const csvDataActions = {
       if (fileIndex !== -1) {
         store.files[fileIndex] = { ...store.files[fileIndex], ...updates };
       }
-      return store;
+      return { ...store };
     });
   },
 
@@ -49,7 +49,7 @@ export const csvDataActions = {
   setCurrentFile(fileId) {
     csvDataStore.update(store => {
       store.currentFileId = fileId;
-      return store;
+      return { ...store };
     });
   },
 
@@ -59,7 +59,7 @@ export const csvDataActions = {
       store.parsedData.set(fileId, data);
       store.filteredData.set(fileId, data); // Initially, filtered data = parsed data
       store.columns.set(fileId, columns);
-      return store;
+      return { ...store };
     });
   },
 
@@ -67,7 +67,7 @@ export const csvDataActions = {
   setFilteredData(fileId, filteredData) {
     csvDataStore.update(store => {
       store.filteredData.set(fileId, filteredData);
-      return store;
+      return { ...store };
     });
   },
 
@@ -75,7 +75,7 @@ export const csvDataActions = {
   setFilters(fileId, filters) {
     csvDataStore.update(store => {
       store.filters.set(fileId, filters);
-      return store;
+      return { ...store };
     });
   },
 
@@ -83,7 +83,7 @@ export const csvDataActions = {
   setSortConfig(fileId, sortConfig) {
     csvDataStore.update(store => {
       store.sortConfig.set(fileId, sortConfig);
-      return store;
+      return { ...store };
     });
   },
 
@@ -91,7 +91,7 @@ export const csvDataActions = {
   setSelectedRows(fileId, selectedRows) {
     csvDataStore.update(store => {
       store.selectedRows.set(fileId, selectedRows);
-      return store;
+      return { ...store };
     });
   },
 
@@ -99,7 +99,7 @@ export const csvDataActions = {
   setFileStats(fileId, stats) {
     csvDataStore.update(store => {
       store.fileStats.set(fileId, stats);
-      return store;
+      return { ...store };
     });
   },
 
@@ -120,7 +120,7 @@ export const csvDataActions = {
         store.currentFileId = store.files.length > 0 ? store.files[0].id : null;
       }
 
-      return store;
+      return { ...store };
     });
   },
 

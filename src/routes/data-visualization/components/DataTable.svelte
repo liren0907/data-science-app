@@ -1,8 +1,8 @@
 <script lang="ts">
   import { createEventDispatcher } from "svelte";
 
-  import { csvDataStore, csvDataActions } from "../stores/csvDataStore.js";
-  import { uiStateStore, uiStateActions } from "../stores/uiStateStore.js";
+  import { csvDataStore, csvDataActions } from "$stores/csvDataStore.js";
+  import { uiStateStore, uiStateActions } from "$stores/uiStateStore.js";
 
   const dispatch = createEventDispatcher();
 

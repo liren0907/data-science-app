@@ -62,3 +62,8 @@ references/
 # Database
 *.db
 
+# Playwright unit test
+playwright-report/
+test-results/
+test-results-output/
+

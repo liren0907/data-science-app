@@ -2,34 +2,33 @@
 
 A modern, high-performance application for data analysis and visualization, built with SvelteKit, Tauri v2, and Rust. Features a powerful CSV analysis engine and embedded SurrealDB integration.
 
-## Architecture & Modules
+## Technical Stack & Dependencies
 
-The application is built with a modular Rust architecture organized into multiple crates within a Cargo workspace.
+### Frontend
+- **Framework**: SvelteKit 2.0
+- **Styling**: Tailwind CSS / DaisyUI
+- **Visualization**: D3.js / Plotly.js
+- **Integration**: Tauri API
 
-### Core Components
-
-- **Frontend**: SvelteKit + Tailwind CSS + DaisyUI
-- **Backend**: Tauri v2 + Rust
-- **Database**: Embedded SurrealDB (surrealkv)
-
-### Main Workspace Crates
-
-- **`data-science-app-backend`**: The core Tauri application layer and command interface.
-- **`data-science`**: Dedicated crate for CSV parsing, statistical analysis, data quality validation, and format detection.
-- **`database-surrealdb`**: Embedded SurrealDB integration managing persistent data, configurations, and providing generic CRUD operations.
+### Backend
+- **Core**: Tauri v2 / Rust
+- **Database**: SurrealDB (Embedded via SurrealKV)
+- **Async Runtime**: Tokio
+- **Serialization**: Serde / Serde JSON
+- **Data Processing**: CSV Crate / Calamine
 
 ## Features
 
-### 📊 Data Analysis
-- **CSV Processing**: High-performance parsing and validation of large CSV datasets.
-- **Statistical Analysis**: Automatic summary statistics, column type inference, and distribution analysis.
-- **Data Quality**: Automated checks for missing values, outliers, and schema consistency.
-- **Visualization**: Interactive charts and data exploration tools.
+### Data Analysis
+- High-Performance CSV Processing
+- Automated Statistical Analysis
+- Data Quality Assessment
+- Interactive Visualization
 
-### 💾 Database Management
-- **Embedded NoSQL**: Uses SurrealDB with RocksDB/SurrealKV storage engine.
-- **Generic CRUD**: Flexible API for storing and retrieving arbitrary JSON data.
-- **Configuration Management**: Type-safe storage for application configs and user preferences.
+### Database Management
+- Embedded Database Engine
+- Flexible CRUD Interface
+- Persistence Management
 
 ## Quick Start
 
@@ -55,17 +54,3 @@ The application is built with a modular Rust architecture organized into multipl
    ```bash
    yarn tauri dev
    ```
-
-## Dependencies
-
-- **Frontend:**
-    - SvelteKit 2.0
-    - Tailwind CSS
-    - Tauri API
-    - D3.js / Plotly.js
-- **Backend:**
-    - Tauri v2
-    - Serde / Serde JSON
-    - Tokio
-    - SurrealDB
-    - CSV / Calamine

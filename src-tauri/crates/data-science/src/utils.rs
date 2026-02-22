@@ -58,11 +58,7 @@ pub fn apply_filters(data: &[HashMap<String, serde_json::Value>], filters: &Hash
                 }
             });
 
-            if matches_all_filters {
-                Some(index)
-            } else {
-                None
-            }
+            if matches_all_filters { Some(index) } else { None }
         })
         .collect()
 }
@@ -82,15 +78,37 @@ pub fn match_filter_value(
             }
         }
         "contains" => {
-            let value_str = if case_sensitive {
-                value.to_string()
-            } else {
-                value.to_string().to_lowercase()
+            let value_str = match value {
+                serde_json::Value::String(s) => {
+                    if case_sensitive {
+                        s.clone()
+                    } else {
+                        s.to_lowercase()
+                    }
+                }
+                _ => {
+                    if case_sensitive {
+                        value.to_string()
+                    } else {
+                        value.to_string().to_lowercase()
+                    }
+                }
             };
-            let filter_str = if case_sensitive {
-                filter_value.to_string()
-            } else {
-                filter_value.to_string().to_lowercase()
+            let filter_str = match filter_value {
+                serde_json::Value::String(s) => {
+                    if case_sensitive {
+                        s.clone()
+                    } else {
+                        s.to_lowercase()
+                    }
+                }
+                _ => {
+                    if case_sensitive {
+                        filter_value.to_string()
+                    } else {
+                        filter_value.to_string().to_lowercase()
+                    }
+                }
             };
             value_str.contains(&filter_str)
         }
