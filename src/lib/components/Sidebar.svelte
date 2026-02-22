@@ -1,6 +1,6 @@
 <script>
     import { page } from "$app/stores";
-    import { sidebarExpanded } from "../../store.js";
+    import { sidebarExpanded } from "$lib/stores/appStore.js";
 
     const menuItems = [
         { href: "/dashboard", label: "Dashboard", icon: "dashboard" },
