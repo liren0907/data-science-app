@@ -2,6 +2,7 @@
     import { onMount } from "svelte";
     import { csvDataStore } from "$lib/stores/csvDataStore.js";
     import { goto } from "$app/navigation";
+    import { invoke } from "@tauri-apps/api/core";
 
     let files = [];
     let stats = {
@@ -39,6 +40,47 @@
         goto("/data-visualization");
     }
 
+    async function loadSampleData() {
+        try {
+            // Generate sample CSV file
+            const filePath = await invoke("generate_sample_csv");
+            console.log("Sample file generated at:", filePath);
+
+            // Read and load the CSV file
+            const result = await invoke("read_csv_file", { filePath });
+
+            // Add to store
+            csvDataStore.update((store) => {
+                const newFiles = [
+                    ...store.files,
+                    {
+                        name: "Sample Data",
+                        path: filePath,
+                        size: "Sample",
+                        type: "text/csv",
+                        uploadedAt: new Date().toISOString(),
+                    },
+                ];
+
+                const newParsedData = [...store.parsedData, result.data];
+                const newHeaders = [...store.headers, result.headers];
+
+                return {
+                    ...store,
+                    files: newFiles,
+                    parsedData: newParsedData,
+                    headers: newHeaders,
+                };
+            });
+
+            // Navigate to visualization
+            goto("/data-visualization");
+        } catch (error) {
+            console.error("Failed to load sample data:", error);
+            alert("Failed to load sample data: " + error);
+        }
+    }
+
     function formatDate(date) {
         if (!date) return "-";
         return new Date(date).toLocaleString();
@@ -58,13 +100,19 @@
                 Overview of your current analysis session
             </p>
         </div>
-        <button
-            class="btn btn-primary gap-2 shadow-lg shadow-blue-500/20"
-            on:click={navigateToViz}
-        >
-            <span class="material-symbols-outlined">add_chart</span>
-            New Analysis
-        </button>
+        <div class="flex gap-3">
+            <button class="btn btn-outline gap-2" on:click={loadSampleData}>
+                <span class="material-symbols-outlined">science</span>
+                Sample Project
+            </button>
+            <button
+                class="btn btn-primary gap-2 shadow-lg shadow-blue-500/20"
+                on:click={navigateToViz}
+            >
+                <span class="material-symbols-outlined">add_chart</span>
+                New Analysis
+            </button>
+        </div>
     </div>
 
     <!-- Stats Grid -->

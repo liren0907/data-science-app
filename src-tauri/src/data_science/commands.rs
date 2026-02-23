@@ -127,3 +127,23 @@ pub async fn cleanup_dragged_file(file_path: String) -> Result<(), String> {
 
     Ok(())
 }
+
+#[tauri::command]
+pub async fn generate_sample_csv() -> Result<String, String> {
+    use std::env;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    let temp_dir = env::temp_dir();
+    let timestamp = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|e| e.to_string())?
+        .as_millis();
+    let file_name = format!("sample_data_{}.csv", timestamp);
+    let file_path = temp_dir.join(file_name);
+    let path_str = file_path.to_string_lossy().to_string();
+
+    data_science::utils::generate_sample_csv_file(&path_str)
+        .map_err(|e| format!("Failed to generate sample CSV: {}", e))?;
+
+    Ok(path_str)
+}

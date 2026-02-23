@@ -81,6 +81,8 @@ pub fn run() {
             // Drag-and-drop CSV commands
             data_science::process_dragged_csv,
             data_science::cleanup_dragged_file,
+            // Sample Data
+            data_science::generate_sample_csv,
         ])
         .run(context)
         .expect("error while running tauri application");
