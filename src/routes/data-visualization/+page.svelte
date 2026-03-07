@@ -83,60 +83,68 @@
     <title>Data Visualization - AI Surveillance System</title>
 </svelte:head>
 
-<div class="p-6 max-w-7xl mx-auto space-y-8">
-    <!-- Page Header -->
-    <div
-        class="flex flex-col md:flex-row md:items-center justify-between gap-4"
-    >
-        <div>
-            <h1 class="text-3xl font-bold text-slate-800 tracking-tight">
-                Data Visualization
+<div class="p-6 max-w-7xl mx-auto space-y-8 font-sans">
+    <!-- Page Header: Control Center Style -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b-2 border-slate-900 pb-6 relative">
+        <div class="absolute -top-2 -left-2 text-[10px] font-mono text-slate-400 select-none">[SEC:02 // VIZ_KERNEL]</div>
+        
+        <div class="space-y-1">
+            <h1 class="text-4xl font-black text-slate-900 tracking-tighter uppercase italic">
+                Data <span class="text-yellow-500">Visualization</span>
             </h1>
-            <p class="text-slate-500 mt-1">
-                Analyze trends and explore data relationships
-            </p>
+            <div class="flex items-center gap-3 text-[10px] font-mono uppercase tracking-widest text-slate-500">
+                <span class="bg-slate-900 text-white px-1.5 py-0.5">Live_Feed</span>
+                <span class="w-1.5 h-1.5 bg-emerald-500 animate-pulse"></span>
+                <span>System_Stable_0xf72</span>
+            </div>
         </div>
 
-        <!-- Modern Pill Navigation -->
-        <div
-            class="inline-flex bg-slate-100 p-1 rounded-xl items-center self-start md:self-auto"
-        >
+        <!-- Industrial State Switches -->
+        <div class="flex bg-slate-200 border-2 border-slate-900 p-1 self-start md:self-auto">
             <button
-                class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
+                class="px-6 py-2 text-xs font-bold uppercase tracking-widest transition-all duration-100
                    {activeTab === 'plotly'
-                    ? 'bg-white text-blue-600 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-700'}"
+                    ? 'bg-yellow-400 text-slate-900'
+                    : 'text-slate-500 hover:bg-slate-300'}"
                 on:click={() => switchTab("plotly")}
             >
-                Business Analytics
+                Biz_Analytics
             </button>
             <button
-                class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
+                class="px-6 py-2 text-xs font-bold uppercase tracking-widest border-l-2 border-slate-900 transition-all duration-100
                    {activeTab === 'd3'
-                    ? 'bg-white text-blue-600 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-700'}"
+                    ? 'bg-yellow-400 text-slate-900'
+                    : 'text-slate-500 hover:bg-slate-300'}"
                 on:click={() => switchTab("d3")}
             >
-                Scientific Data
+                Sci_Research
             </button>
         </div>
     </div>
 
-    <!-- Main Content Area -->
-    <div
-        class="bg-white rounded-2xl border border-slate-200/60 shadow-sm min-h-[500px] p-6"
-    >
-        {#if activeTab === "plotly"}
-            <PlotlyDemo
-                businessData={sampleData.business}
-                isActive={activeTab === "plotly"}
-            />
-        {:else if activeTab === "d3"}
-            <D3Demo
-                scientificData={sampleData.scientific}
-                isActive={activeTab === "d3"}
-                businessData={sampleData.business}
-            />
-        {/if}
+    <!-- Main Content Area: Rigid Matrix Container -->
+    <div class="bg-white border-2 border-slate-900 relative min-h-[600px] p-8 overflow-hidden">
+        <!-- Background Grid Decoration -->
+        <div class="absolute inset-0 pointer-events-none opacity-[0.03]" 
+             style="background-image: radial-gradient(#0f172a 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="relative z-10">
+            {#if activeTab === "plotly"}
+                <PlotlyDemo
+                    businessData={sampleData.business}
+                    isActive={activeTab === "plotly"}
+                />
+            {:else if activeTab === "d3"}
+                <D3Demo
+                    scientificData={sampleData.scientific}
+                    isActive={activeTab === "d3"}
+                    businessData={sampleData.business}
+                />
+            {/if}
+        </div>
+        
+        <!-- Corner Decorations -->
+        <div class="absolute top-0 right-0 w-8 h-8 border-r-2 border-t-2 border-slate-900/10"></div>
+        <div class="absolute bottom-0 left-0 w-8 h-8 border-l-2 border-b-2 border-slate-900/10"></div>
     </div>
 </div>

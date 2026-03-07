@@ -531,41 +531,37 @@
         display: flex;
         align-items: center;
         gap: 1rem;
-        background: #f8fafc;
-        border-radius: 4px;
+        background: #ffffff;
         padding: 0.5rem 1rem;
-        border: 1px solid #e2e8f0;
+        border: 2px solid #0f172a;
     }
 
     /* Compact Drop Zone */
     .drop-zone-compact {
         flex: 1;
-        border: 1px dashed #cbd5e1;
-        border-radius: 2px;
+        border: 2px dashed #0f172a;
         padding: 0.5rem 1rem;
         text-align: center;
-        transition: all 0.2s ease;
+        transition: all 0.1s ease;
         cursor: pointer;
         background: #ffffff;
         min-height: 40px;
         display: flex;
         align-items: center;
         justify-content: center;
+        position: relative;
     }
 
     .drop-zone-compact:hover:not(.processing) {
-        border-color: #3b82f6;
-        background: #f1f5f9;
+        background: #f8fafc;
     }
 
     .drop-zone-compact.drag-over {
-        border-color: #10b981;
-        background: #f0fdf4;
+        background: #fef08a; /* Yellow-200 */
     }
 
     .drop-zone-compact.processing {
-        border-color: #f59e0b;
-        background: #fffbeb;
+        background: #eff6ff; /* Blue-50 */
     }
 
     /* Drop Zone Content */
@@ -577,15 +573,16 @@
 
     .drop-icon {
         font-size: 1rem;
-        opacity: 0.7;
+        filter: grayscale(1);
     }
 
     .drop-text {
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: #64748b;
+        font-size: 0.75rem;
+        font-weight: 900;
+        color: #0f172a;
         text-transform: uppercase;
-        letter-spacing: 0.025em;
+        letter-spacing: 0.05em;
+        font-family: ui-monospace, monospace;
     }
 
     /* Processing State */
@@ -596,12 +593,12 @@
     }
 
     .spinner-small {
-        width: 16px;
-        height: 16px;
-        border: 1.5px solid #e2e8f0;
-        border-top: 1.5px solid #3b82f6;
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
+        width: 14px;
+        height: 14px;
+        border: 2px solid #e2e8f0;
+        border-top: 2px solid #0f172a;
+        border-radius: 0; /* Square spinner for industrial feel */
+        animation: spin 0.8s linear infinite;
     }
 
     @keyframes spin {
@@ -614,63 +611,52 @@
     }
 
     .processing-text-compact {
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: #64748b;
+        font-size: 0.7rem;
+        font-weight: 800;
+        color: #0f172a;
         font-family: ui-monospace, monospace;
+        text-transform: uppercase;
     }
 
     /* Select Files Button */
     .select-files-compact {
-        background: #2563eb;
-        color: white;
-        border: none;
-        padding: 0.4rem 0.8rem;
-        border-radius: 2px;
-        font-weight: 700;
+        background: #eab308; /* Primary Yellow */
+        color: #0f172a;
+        border: 2px solid #0f172a;
+        padding: 0.4rem 1rem;
+        font-weight: 900;
         font-size: 0.75rem;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         cursor: pointer;
-        transition: all 0.1s ease;
+        transition: all 0.05s ease;
         white-space: nowrap;
         font-family: ui-monospace, monospace;
+        font-style: italic;
     }
 
     .select-files-compact:hover:not(:disabled) {
-        background: #1d4ed8;
+        background: #ca8a04;
     }
 
     .select-files-compact:active:not(:disabled) {
-        transform: translateY(1px);
+        transform: translate(1px, 1px);
     }
 
     .select-files-compact:disabled {
         opacity: 0.5;
-        background: #94a3b8;
+        background: #e2e8f0;
         cursor: not-allowed;
     }
 
     /* Responsive Design */
-    @media (max-width: 768px) {
-        .upload-bar {
-            padding: 0.375rem 0.75rem;
-            gap: 0.75rem;
-        }
-    }
-
     @media (max-width: 480px) {
         .upload-bar {
             flex-direction: column;
             gap: 0.5rem;
             padding: 0.5rem;
         }
-
-        .drop-zone-compact {
-            width: 100%;
-        }
-
-        .select-files-compact {
+        .drop-zone-compact, .select-files-compact {
             width: 100%;
         }
     }

@@ -1,6 +1,8 @@
-<script>
+<script lang="ts">
     import { page } from "$app/stores";
     import { sidebarExpanded } from "$lib/stores/appStore.js";
+    import Icon from "./ui/Icon.svelte";
+    import Button from "./ui/Button.svelte";
 
     const menuItems = [
         { href: "/dashboard", label: "Dashboard", icon: "dashboard" },
@@ -17,62 +19,58 @@
 </script>
 
 <aside
-    class="relative h-full transition-all duration-300 ease-spring flex flex-col border-r border-slate-200/60 shadow-sm z-50 bg-white/80 backdrop-blur-xl"
+    class="relative h-full transition-all duration-200 flex flex-col border-r-2 border-slate-900 z-50 bg-white"
     class:w-64={$sidebarExpanded}
     class:w-20={!$sidebarExpanded}
 >
     <!-- Header -->
     <div
-        class="flex items-center h-16 mb-2 transition-all duration-300
+        class="flex items-center h-16 transition-all duration-200 border-b-2 border-slate-900 bg-slate-900 text-white
         {$sidebarExpanded ? 'justify-between px-4' : 'justify-center'}"
     >
         {#if $sidebarExpanded}
-            <div class="whitespace-nowrap overflow-hidden">
-                <h2
-                    class="font-bold text-lg text-slate-800 tracking-tight leading-tight"
-                >
-                    Data Science App
+            <div class="flex items-center gap-2 overflow-hidden">
+                <h2 class="font-black text-sm tracking-widest uppercase italic truncate">
+                    Inferencer Registry
                 </h2>
             </div>
         {/if}
 
         <button
-            class="btn btn-ghost btn-sm btn-circle text-slate-500 hover:bg-slate-100"
-            on:click={toggleSidebar}
+            class="text-white hover:text-yellow-400 p-1"
+            onclick={toggleSidebar}
             title={$sidebarExpanded ? "Collapse sidebar" : "Expand sidebar"}
         >
-            <span class="material-symbols-outlined text-xl">
-                {$sidebarExpanded ? "first_page" : "last_page"}
-            </span>
+            <Icon 
+                name={$sidebarExpanded ? "menu_open" : "menu"} 
+                size="md" 
+            />
         </button>
     </div>
 
     <!-- Menu -->
-    <nav class="flex-1 px-3 py-2 overflow-y-auto custom-scrollbar">
-        <ul class="flex flex-col gap-1.5">
+    <nav class="flex-1 py-4 overflow-y-auto custom-scrollbar">
+        <ul class="flex flex-col gap-1 px-2">
             {#each menuItems as item}
                 {@const isActive = $page.url.pathname === item.href}
                 <li>
                     <a
                         href={item.href}
-                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 group
+                        class="flex items-center gap-3 px-3 py-3 transition-colors duration-100 group border-2
                         {isActive
-                            ? 'bg-blue-50/80 text-blue-700 shadow-sm ring-1 ring-blue-100'
-                            : 'text-slate-600 hover:bg-slate-100/50 hover:text-slate-900'}"
+                            ? 'bg-yellow-400 border-slate-900 text-slate-900 font-black italic uppercase italic tracking-tighter'
+                            : 'border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900'}"
                         title={!$sidebarExpanded ? item.label : ""}
                     >
-                        <span
-                            class="material-symbols-outlined flex-shrink-0 transition-colors duration-200 {isActive
-                                ? 'text-blue-600'
-                                : 'text-slate-400 group-hover:text-slate-600'}"
-                        >
-                            {item.icon}
-                        </span>
+                        <Icon 
+                            name={item.icon} 
+                            class="flex-shrink-0 {isActive
+                                ? 'text-slate-900'
+                                : 'text-slate-400 group-hover:text-slate-900'}"
+                        />
 
                         {#if $sidebarExpanded}
-                            <span
-                                class="whitespace-nowrap font-medium text-sm transition-opacity duration-200"
-                            >
+                            <span class="whitespace-nowrap text-xs tracking-widest font-black uppercase italic">
                                 {item.label}
                             </span>
                         {/if}

@@ -73,18 +73,22 @@
 				title: {
 					text: "REVENUE_TREND_ANALYSIS",
 					font: {
-						size: 12,
-						color: "#64748b",
+						size: 11,
+						color: "#0f172a",
 						family: "ui-monospace, monospace",
+						weight: "bold"
 					},
 				},
 				xaxis: {
-					showgrid: false,
-					zeroline: false,
+					showgrid: true,
+					gridcolor: "#f1f5f9",
+					zeroline: true,
+					zerolinecolor: "#0f172a",
+					zerolinewidth: 2,
 					tickfont: {
 						size: 10,
 						family: "ui-monospace, monospace",
-						color: "#94a3b8",
+						color: "#64748b",
 					},
 				},
 				yaxis: {
@@ -94,12 +98,12 @@
 					tickfont: {
 						size: 10,
 						family: "ui-monospace, monospace",
-						color: "#94a3b8",
+						color: "#64748b",
 					},
 				},
 				paper_bgcolor: "transparent",
 				plot_bgcolor: "transparent",
-				margin: { t: 40, r: 20, b: 40, l: 60 },
+				margin: { t: 50, r: 20, b: 40, l: 60 },
 				showlegend: false,
 				height: 300,
 			};
@@ -128,18 +132,21 @@
 				title: {
 					text: "SALES_BY_CATEGORY",
 					font: {
-						size: 12,
-						color: "#64748b",
+						size: 11,
+						color: "#0f172a",
 						family: "ui-monospace, monospace",
+						weight: "bold"
 					},
 				},
 				xaxis: {
 					showgrid: false,
-					zeroline: false,
+					zeroline: true,
+					zerolinecolor: "#0f172a",
+					zerolinewidth: 2,
 					tickfont: {
 						size: 10,
 						family: "ui-monospace, monospace",
-						color: "#94a3b8",
+						color: "#64748b",
 					},
 				},
 				yaxis: {
@@ -149,12 +156,12 @@
 					tickfont: {
 						size: 10,
 						family: "ui-monospace, monospace",
-						color: "#94a3b8",
+						color: "#64748b",
 					},
 				},
 				paper_bgcolor: "transparent",
 				plot_bgcolor: "transparent",
-				margin: { t: 40, r: 20, b: 40, l: 60 },
+				margin: { t: 50, r: 20, b: 40, l: 60 },
 				showlegend: false,
 				height: 300,
 			};
@@ -305,116 +312,84 @@
 <div class="plotly-demo space-y-8">
 	<!-- KPI Section -->
 	<section class="kpi-section">
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-			<div class="kpi-card">
-				<div class="flex justify-between items-start">
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+			<div class="kpi-card bg-white border-2 border-slate-900 p-5 flex flex-col justify-between relative overflow-hidden">
+				<div class="absolute top-0 right-0 w-12 h-12 bg-slate-900/5 -mr-6 -mt-6 rotate-45"></div>
+				<div class="flex justify-between items-start relative z-10">
 					<div>
-						<p class="text-sm font-medium text-slate-500">
-							Total Revenue
+						<p class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest">
+							Net_Revenue
 						</p>
-						<h3 class="text-2xl font-bold text-slate-800 mt-1">
+						<h3 class="text-3xl font-mono font-black text-slate-900 mt-2">
 							${dashboardMetrics.totalRevenue.toLocaleString()}
 						</h3>
 					</div>
-					<div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
-						<span class="material-symbols-outlined">payments</span>
-					</div>
 				</div>
-				<div class="mt-4 flex items-center text-sm">
-					<span
-						class="text-emerald-600 font-medium flex items-center gap-0.5"
-					>
-						<span class="material-symbols-outlined text-base"
-							>trending_up</span
-						>
-						15.2%
+				<div class="mt-6 flex items-center text-[10px] font-mono relative z-10">
+					<span class="bg-emerald-100 text-emerald-700 px-1.5 py-0.5 font-bold uppercase tracking-tighter">
+						+15.2%_INC
 					</span>
-					<span class="text-slate-400 ml-2">vs last month</span>
+					<span class="text-slate-400 ml-2">Vs_Prev_Period</span>
 				</div>
 			</div>
 
-			<div class="kpi-card">
-				<div class="flex justify-between items-start">
+			<div class="kpi-card bg-white border-2 border-slate-900 p-5 flex flex-col justify-between relative overflow-hidden">
+				<div class="absolute top-0 right-0 w-12 h-12 bg-slate-900/5 -mr-6 -mt-6 rotate-45"></div>
+				<div class="flex justify-between items-start relative z-10">
 					<div>
-						<p class="text-sm font-medium text-slate-500">
-							Total Orders
+						<p class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest">
+							Order_Count
 						</p>
-						<h3 class="text-2xl font-bold text-slate-800 mt-1">
+						<h3 class="text-3xl font-mono font-black text-slate-900 mt-2">
 							{dashboardMetrics.totalOrders.toLocaleString()}
 						</h3>
 					</div>
-					<div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
-						<span class="material-symbols-outlined"
-							>shopping_cart</span
-						>
-					</div>
 				</div>
-				<div class="mt-4 flex items-center text-sm">
-					<span
-						class="text-emerald-600 font-medium flex items-center gap-0.5"
-					>
-						<span class="material-symbols-outlined text-base"
-							>trending_up</span
-						>
-						12.8%
+				<div class="mt-6 flex items-center text-[10px] font-mono relative z-10">
+					<span class="bg-indigo-100 text-indigo-700 px-1.5 py-0.5 font-bold uppercase tracking-tighter">
+						+12.8%_INC
 					</span>
-					<span class="text-slate-400 ml-2">vs last month</span>
+					<span class="text-slate-400 ml-2">Vs_Prev_Period</span>
 				</div>
 			</div>
 
-			<div class="kpi-card">
-				<div class="flex justify-between items-start">
+			<div class="kpi-card bg-white border-2 border-slate-900 p-5 flex flex-col justify-between relative overflow-hidden">
+				<div class="absolute top-0 right-0 w-12 h-12 bg-slate-900/5 -mr-6 -mt-6 rotate-45"></div>
+				<div class="flex justify-between items-start relative z-10">
 					<div>
-						<p class="text-sm font-medium text-slate-500">
-							Avg Order Value
+						<p class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest">
+							Avg_Unit_Val
 						</p>
-						<h3 class="text-2xl font-bold text-slate-800 mt-1">
+						<h3 class="text-3xl font-mono font-black text-slate-900 mt-2">
 							${dashboardMetrics.avgOrderValue}
 						</h3>
 					</div>
-					<div class="p-2 bg-purple-50 text-purple-600 rounded-lg">
-						<span class="material-symbols-outlined"
-							>credit_card</span
-						>
-					</div>
 				</div>
-				<div class="mt-4 flex items-center text-sm">
-					<span
-						class="text-emerald-600 font-medium flex items-center gap-0.5"
-					>
-						<span class="material-symbols-outlined text-base"
-							>trending_up</span
-						>
-						2.1%
+				<div class="mt-6 flex items-center text-[10px] font-mono relative z-10">
+					<span class="bg-purple-100 text-purple-700 px-1.5 py-0.5 font-bold uppercase tracking-tighter">
+						+2.1%_STB
 					</span>
-					<span class="text-slate-400 ml-2">vs last month</span>
+					<span class="text-slate-400 ml-2">Vs_Prev_Period</span>
 				</div>
 			</div>
 
-			<div class="kpi-card">
-				<div class="flex justify-between items-start">
+			<div class="kpi-card bg-white border-2 border-slate-900 p-5 flex flex-col justify-between relative overflow-hidden">
+				<div class="absolute top-0 right-0 w-12 h-12 bg-slate-900/5 -mr-6 -mt-6 rotate-45"></div>
+				<div class="flex justify-between items-start relative z-10">
 					<div>
-						<p class="text-sm font-medium text-slate-500">
-							Conversion Rate
+						<p class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest">
+							Conv_Rate
 						</p>
-						<h3 class="text-2xl font-bold text-slate-800 mt-1">
+						<h3 class="text-3xl font-mono font-black text-slate-900 mt-2">
 							{dashboardMetrics.conversionRate}%
 						</h3>
 					</div>
-					<div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
-						<span class="material-symbols-outlined">target</span>
-					</div>
 				</div>
-				<div class="mt-4 flex items-center text-sm">
-					<span
-						class="text-slate-500 font-medium flex items-center gap-0.5"
-					>
-						<span class="material-symbols-outlined text-base"
-							>remove</span
-						>
-						0.0%
+				<div class="mt-6 flex items-center text-[10px] font-mono relative z-10">
+					<span class="bg-slate-100 text-slate-600 px-1.5 py-0.5 font-bold uppercase tracking-tighter">
+						0.0%_STB
 					</span>
-					<span class="text-slate-400 ml-2">vs last month</span>
+					<span class="text-slate-400 ml-2">Vs_Prev_Period</span>
 				</div>
 			</div>
 		</div>
@@ -422,9 +397,10 @@
 
 	<!-- Charts Grid -->
 	<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-		<div class="chart-card">
-			<div class="p-4 border-b border-slate-100">
-				<h3 class="font-bold text-slate-700">Revenue Trend</h3>
+		<div class="chart-card bg-white border-2 border-slate-900 group">
+			<div class="p-3 border-b-2 border-slate-900 bg-slate-50 flex justify-between items-center group-hover:bg-yellow-400 transition-colors">
+				<h3 class="text-xs font-mono font-bold text-slate-900 uppercase tracking-widest">Revenue_Trend_Analysis</h3>
+				<span class="text-[10px] font-mono text-slate-400">[0x_REVN]</span>
 			</div>
 			<div class="p-4 h-[350px]">
 				<div
@@ -435,27 +411,30 @@
 			</div>
 		</div>
 
-		<div class="chart-card">
-			<div class="p-4 border-b border-slate-100">
-				<h3 class="font-bold text-slate-700">Sales by Category</h3>
+		<div class="chart-card bg-white border-2 border-slate-900 group">
+			<div class="p-3 border-b-2 border-slate-900 bg-slate-50 flex justify-between items-center group-hover:bg-yellow-400 transition-colors">
+				<h3 class="text-xs font-mono font-bold text-slate-900 uppercase tracking-widest">Sales_By_Category</h3>
+				<span class="text-[10px] font-mono text-slate-400">[0x_SLSC]</span>
 			</div>
 			<div class="p-4 h-[350px]">
 				<div class="w-full h-full" id="category-chart"></div>
 			</div>
 		</div>
 
-		<div class="chart-card">
-			<div class="p-4 border-b border-slate-100">
-				<h3 class="font-bold text-slate-700">Regional Distribution</h3>
+		<div class="chart-card bg-white border-2 border-slate-900 group">
+			<div class="p-3 border-b-2 border-slate-900 bg-slate-50 flex justify-between items-center group-hover:bg-yellow-400 transition-colors">
+				<h3 class="text-xs font-mono font-bold text-slate-900 uppercase tracking-widest">Regional_Distribution</h3>
+				<span class="text-[10px] font-mono text-slate-400">[0x_REGN]</span>
 			</div>
 			<div class="p-4 h-[350px]">
 				<div class="w-full h-full" id="regional-chart"></div>
 			</div>
 		</div>
 
-		<div class="chart-card">
-			<div class="p-4 border-b border-slate-100">
-				<h3 class="font-bold text-slate-700">Monthly Orders</h3>
+		<div class="chart-card bg-white border-2 border-slate-900 group">
+			<div class="p-3 border-b-2 border-slate-900 bg-slate-50 flex justify-between items-center group-hover:bg-yellow-400 transition-colors">
+				<h3 class="text-xs font-mono font-bold text-slate-900 uppercase tracking-widest">Monthly_Order_Volume</h3>
+				<span class="text-[10px] font-mono text-slate-400">[0x_ORDR]</span>
 			</div>
 			<div class="p-4 h-[350px]">
 				<div class="w-full h-full" id="orders-chart"></div>
@@ -465,32 +444,5 @@
 </div>
 
 <style>
-	.kpi-card {
-		background: white;
-		border: 1px solid #f1f5f9;
-		border-radius: 0.75rem; /* rounded-xl */
-		padding: 1.5rem;
-		box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
-		transition: all 0.2s;
-	}
-
-	.kpi-card:hover {
-		box-shadow:
-			0 4px 6px -1px rgba(0, 0, 0, 0.1),
-			0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
-	}
-
-	.chart-card {
-		background: white;
-		border: 1px solid #f1f5f9;
-		border-radius: 0.75rem; /* rounded-xl */
-		box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
-		transition: all 0.2s;
-	}
-
-	.chart-card:hover {
-		box-shadow:
-			0 4px 6px -1px rgba(0, 0, 0, 0.1),
-			0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
-	}
+	/* Removed legacy shadow styles */
 </style>

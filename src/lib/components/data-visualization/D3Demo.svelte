@@ -1495,71 +1495,63 @@
 
 <div class="h-full flex flex-col gap-6">
     <!-- Top Bar: System Status -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div
-            class="bg-white p-4 rounded-xl border border-slate-200/60 shadow-sm flex items-center justify-between"
-        >
-            <div class="flex items-center gap-3">
-                <div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-white p-4 border-2 border-slate-900 flex items-center justify-between relative overflow-hidden">
+            <div class="flex items-center gap-3 relative z-10">
+                <div class="p-2 bg-emerald-100 text-emerald-700 border border-emerald-200">
                     <span class="material-symbols-outlined text-lg">wifi</span>
                 </div>
                 <div>
-                    <p class="text-xs font-medium text-slate-500">
-                        Engine Status
+                    <p class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest">
+                        Engine_Status
                     </p>
-                    <p class="text-sm font-bold text-slate-800">Connected</p>
+                    <p class="text-xs font-mono font-black text-slate-900 uppercase">Connected</p>
                 </div>
             </div>
+            <div class="absolute -right-2 -bottom-2 w-8 h-8 bg-slate-100 rotate-45"></div>
         </div>
 
-        <div
-            class="bg-white p-4 rounded-xl border border-slate-200/60 shadow-sm flex items-center justify-between"
-        >
-            <div class="flex items-center gap-3">
-                <div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
-                    <span class="material-symbols-outlined text-lg">folder</span
-                    >
+        <div class="bg-white p-4 border-2 border-slate-900 flex items-center justify-between relative overflow-hidden">
+            <div class="flex items-center gap-3 relative z-10">
+                <div class="p-2 bg-blue-100 text-blue-700 border border-blue-200">
+                    <span class="material-symbols-outlined text-lg">folder</span>
                 </div>
                 <div>
-                    <p class="text-xs font-medium text-slate-500">
-                        Active Files
+                    <p class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest">
+                        Active_Streams
                     </p>
-                    <p class="text-sm font-bold text-slate-800">
-                        {files.length}
-                    </p>
+                    <p class="text-xs font-mono font-black text-slate-900 uppercase">{files.length}_OBJECTS</p>
                 </div>
             </div>
+            <div class="absolute -right-2 -bottom-2 w-8 h-8 bg-slate-100 rotate-45"></div>
         </div>
 
-        <div
-            class="bg-white p-4 rounded-xl border border-slate-200/60 shadow-sm flex items-center justify-between"
-        >
-            <div class="flex items-center gap-3">
-                <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
-                    <span class="material-symbols-outlined text-lg">memory</span
-                    >
+        <div class="bg-white p-4 border-2 border-slate-900 flex items-center justify-between relative overflow-hidden">
+            <div class="flex items-center gap-3 relative z-10">
+                <div class="p-2 bg-indigo-100 text-indigo-700 border border-indigo-200">
+                    <span class="material-symbols-outlined text-lg">memory</span>
                 </div>
                 <div>
-                    <p class="text-xs font-medium text-slate-500">
-                        Render Load
+                    <p class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest">
+                        Compute_Load
                     </p>
-                    <p class="text-sm font-bold text-slate-800">Optimal</p>
+                    <p class="text-xs font-mono font-black text-slate-900 uppercase">Optimal_0.42</p>
                 </div>
             </div>
+            <div class="absolute -right-2 -bottom-2 w-8 h-8 bg-slate-100 rotate-45"></div>
         </div>
 
-        <div
-            class="bg-white p-4 rounded-xl border border-slate-200/60 shadow-sm flex items-center justify-between"
-        >
-            <div class="flex items-center gap-3">
-                <div class="p-2 bg-slate-50 text-slate-600 rounded-lg">
+        <div class="bg-white p-4 border-2 border-slate-900 flex items-center justify-between relative overflow-hidden">
+            <div class="flex items-center gap-3 relative z-10">
+                <div class="p-2 bg-slate-100 text-slate-700 border border-slate-200">
                     <span class="material-symbols-outlined text-lg">info</span>
                 </div>
                 <div>
-                    <p class="text-xs font-medium text-slate-500">D3 Version</p>
-                    <p class="text-sm font-bold text-slate-800">v7.8.5</p>
+                    <p class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest">Kernel_Ver</p>
+                    <p class="text-xs font-mono font-black text-slate-900">7.8.5_FLAT</p>
                 </div>
             </div>
+            <div class="absolute -right-2 -bottom-2 w-8 h-8 bg-slate-100 rotate-45"></div>
         </div>
     </div>
 
@@ -1568,48 +1560,35 @@
         <!-- LEFT SIDEBAR: Controls -->
         <aside class="w-full lg:w-80 flex flex-col gap-6 shrink-0">
             <!-- Configuration Card -->
-            <div
-                class="bg-white rounded-2xl border border-slate-200/60 shadow-sm p-5 h-full flex flex-col"
-            >
-                <div
-                    class="flex items-center gap-2 mb-6 border-b border-slate-100 pb-4"
-                >
-                    <span class="material-symbols-outlined text-indigo-500"
-                        >tune</span
-                    >
-                    <h3 class="font-bold text-slate-800">Configuration</h3>
+            <div class="bg-white border-2 border-slate-900 p-5 h-full flex flex-col relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-slate-900"></div>
+                
+                <div class="flex items-center gap-2 mb-6 border-b-2 border-slate-900 pb-4">
+                    <span class="material-symbols-outlined text-slate-900">tune</span>
+                    <h3 class="text-xs font-mono font-black text-slate-900 uppercase tracking-widest">Kernel_Config</h3>
                 </div>
 
-                <div
-                    class="space-y-6 flex-1 overflow-y-auto custom-scrollbar pr-2"
-                >
+                <div class="space-y-6 flex-1 overflow-y-auto custom-scrollbar pr-2">
                     <!-- Chart Selection -->
                     <div class="space-y-3">
-                        <label
-                            class="text-xs font-bold text-slate-400 uppercase tracking-wider"
-                        >
-                            Visualization Type
+                        <label class="text-[10px] font-mono font-black text-slate-400 uppercase tracking-[0.2em]">
+                            Viz_Type_Sector
                         </label>
                         <div class="grid grid-cols-2 gap-2">
                             {#each d3ChartTypes as type}
                                 <button
-                                    class="flex flex-col items-center justify-center p-3 rounded-xl border transition-all duration-200
+                                    class="flex flex-col items-center justify-center p-3 border-2 transition-all duration-75
 									{d3ChartType === type.id
-                                        ? 'bg-blue-50 border-blue-200 text-blue-600 shadow-sm'
-                                        : 'bg-slate-50 border-transparent text-slate-500 hover:bg-white hover:border-slate-200 hover:shadow-sm'}"
+                                        ? 'bg-yellow-400 border-slate-900 text-slate-900'
+                                        : 'bg-slate-50 border-transparent text-slate-400 hover:border-slate-300'}"
                                     on:click={() => {
                                         d3ChartType = type.id;
                                         handleChartTypeChange();
                                     }}
                                     title={type.label}
                                 >
-                                    <span class="material-symbols-outlined mb-1"
-                                        >{type.icon}</span
-                                    >
-                                    <span
-                                        class="text-[10px] font-bold uppercase"
-                                        >{type.label}</span
-                                    >
+                                    <span class="material-symbols-outlined mb-1 scale-90">{type.icon}</span>
+                                    <span class="text-[9px] font-mono font-bold leading-tight">{type.label.replace(' ', '_')}</span>
                                 </button>
                             {/each}
                         </div>
@@ -1617,50 +1596,40 @@
 
                     <!-- Axis Controls -->
                     {#if numericColumns.length > 0}
-                        <div class="space-y-3 pt-4 border-t border-slate-100">
-                            <label
-                                class="text-xs font-bold text-slate-400 uppercase tracking-wider"
-                            >
-                                Axis Mapping
+                        <div class="space-y-4 pt-6 border-t-2 border-slate-100">
+                            <label class="text-[10px] font-mono font-black text-slate-400 uppercase tracking-[0.2em]">
+                                Coordinate_Mapping
                             </label>
 
-                            <div class="space-y-3">
-                                <div class="form-control w-full">
-                                    <label class="label pt-0 pb-1">
-                                        <span
-                                            class="label-text text-xs font-medium text-slate-500"
-                                            >X-Axis Dimension</span
-                                        >
+                            <div class="space-y-4">
+                                <div class="space-y-1.5">
+                                    <label for="x-dim-select" class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest">
+                                        X_Dimension
                                     </label>
                                     <select
+                                        id="x-dim-select"
                                         bind:value={selectedXColumn}
                                         on:change={handleChartTypeChange}
-                                        class="select select-bordered select-sm w-full bg-slate-50 focus:bg-white transition-colors"
+                                        class="w-full h-10 px-3 bg-slate-50 border-2 border-slate-900 font-mono text-xs focus:bg-white transition-colors"
                                     >
                                         {#each numericColumns as col}
-                                            <option value={col.id}
-                                                >{col.name}</option
-                                            >
+                                            <option value={col.id}>{col.name}</option>
                                         {/each}
                                     </select>
                                 </div>
 
-                                <div class="form-control w-full">
-                                    <label class="label pt-0 pb-1">
-                                        <span
-                                            class="label-text text-xs font-medium text-slate-500"
-                                            >Y-Axis Dimension</span
-                                        >
+                                <div class="space-y-1.5">
+                                    <label for="y-dim-select" class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest">
+                                        Y_Dimension
                                     </label>
                                     <select
+                                        id="y-dim-select"
                                         bind:value={selectedYColumn}
                                         on:change={handleChartTypeChange}
-                                        class="select select-bordered select-sm w-full bg-slate-50 focus:bg-white transition-colors"
+                                        class="w-full h-10 px-3 bg-slate-50 border-2 border-slate-900 font-mono text-xs focus:bg-white transition-colors"
                                     >
                                         {#each numericColumns as col}
-                                            <option value={col.id}
-                                                >{col.name}</option
-                                            >
+                                            <option value={col.id}>{col.name}</option>
                                         {/each}
                                     </select>
                                 </div>
@@ -1724,93 +1693,65 @@
         <!-- RIGHT MAIN: Chart Area -->
         <main class="flex-1 flex flex-col gap-6 min-w-0">
             <!-- Chart Card -->
-            <div
-                class="bg-white rounded-2xl border border-slate-200/60 shadow-sm p-6 flex-1 flex flex-col relative min-h-[500px]"
-            >
-                <div class="flex items-center justify-between mb-2">
+            <div class="bg-white border-2 border-slate-900 p-6 flex-1 flex flex-col relative min-h-[500px]">
+                <div class="flex items-center justify-between mb-4">
                     <div class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-slate-400"
-                            >monitoring</span
-                        >
-                        <h3 class="font-bold text-slate-800">
-                            Visualization Viewport
+                        <span class="material-symbols-outlined text-slate-900">monitoring</span>
+                        <h3 class="text-xs font-mono font-black text-slate-900 uppercase tracking-widest">
+                            Viz_Viewport_0x1
                         </h3>
                     </div>
-                    <div
-                        class="flex items-center gap-2 px-3 py-1 bg-slate-100 rounded-full"
-                    >
-                        <span
-                            class="w-2 h-2 rounded-full {d3IsVisualizing
-                                ? 'bg-amber-400 animate-pulse'
-                                : 'bg-emerald-400'}"
-                        ></span>
-                        <span class="text-xs font-medium text-slate-600">
-                            {d3IsVisualizing ? "Rendering..." : "Ready"}
+                    <div class="flex items-center gap-2 px-3 py-1 bg-slate-900 text-white border border-slate-700">
+                        <span class="w-2 h-2 {d3IsVisualizing ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400'}"></span>
+                        <span class="text-[10px] font-mono font-bold uppercase tracking-tight">
+                            {d3IsVisualizing ? "Computing" : "Ready"}
                         </span>
                     </div>
                 </div>
 
-                <div
-                    class="flex-1 relative bg-slate-50/50 rounded-xl border border-slate-100 flex items-center justify-center overflow-hidden"
-                >
+                <div class="flex-1 relative bg-slate-50 border-2 border-slate-900 flex items-center justify-center overflow-hidden">
+                    <!-- Background Grid Decoration -->
+                    <div class="absolute inset-0 pointer-events-none opacity-[0.02]" 
+                         style="background-image: radial-gradient(#0f172a 1px, transparent 1px); background-size: 15px 15px;"></div>
+                    
                     {#if !hasData}
-                        <div class="text-center text-slate-400">
-                            <span
-                                class="material-symbols-outlined text-5xl mb-3 opacity-50"
-                                >data_object</span
-                            >
-                            <p class="text-sm font-medium">
-                                No Data Stream Detected
-                            </p>
-                            <p class="text-xs opacity-70 mt-1">
-                                Upload a CSV file to begin analysis
-                            </p>
+                        <div class="text-center text-slate-400 relative z-10">
+                            <span class="material-symbols-outlined text-5xl mb-3 opacity-30 italic">data_object</span>
+                            <p class="text-[10px] font-mono font-bold uppercase tracking-[0.2em]">No_Data_Stream</p>
+                            <p class="text-[8px] font-mono opacity-50 mt-1 uppercase">Upload_CSV_Source</p>
                         </div>
                     {:else if d3IsVisualizing}
-                        <div class="flex flex-col items-center gap-3">
-                            <span class="loading loading-spinner text-primary"
-                            ></span>
-                            <p
-                                class="text-xs font-bold text-primary uppercase tracking-widest"
-                            >
-                                Computing...
+                        <div class="flex flex-col items-center gap-3 relative z-10">
+                            <span class="loading loading-spinner text-slate-900 loading-sm"></span>
+                            <p class="text-[10px] font-mono font-black text-slate-900 uppercase tracking-widest">
+                                Processing...
                             </p>
                         </div>
                     {:else}
                         <div
                             bind:this={d3ChartContainer}
-                            class="w-full h-full flex items-center justify-center"
+                            class="w-full h-full flex items-center justify-center relative z-10"
                         ></div>
                     {/if}
 
                     <!-- Coordinates Overlay -->
-                    <div
-                        class="absolute bottom-4 right-4 bg-white/90 backdrop-blur border border-slate-200 px-3 py-1.5 rounded-lg shadow-sm"
-                    >
-                        <p
-                            class="text-[10px] font-mono font-medium text-slate-500"
-                        >
+                    <div class="absolute bottom-4 right-4 bg-white border-2 border-slate-900 px-3 py-1.5 z-20">
+                        <p class="text-[9px] font-mono font-bold text-slate-900 tracking-tighter italic">
                             {selectedXColumn || "X"} : {selectedYColumn || "Y"}
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- Data Table Card (Collapsible or just below) -->
-            <div
-                class="bg-white rounded-2xl border border-slate-200/60 shadow-sm p-5"
-            >
-                <div class="flex items-center gap-3 mb-4">
-                    <div
-                        class="w-8 h-8 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center"
-                    >
-                        <span class="material-symbols-outlined text-lg"
-                            >table_chart</span
-                        >
+            <!-- Raw Data Section -->
+            <div class="bg-white border-2 border-slate-900 p-5 mt-2">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 bg-slate-900 text-white flex items-center justify-center">
+                        <span class="material-symbols-outlined text-lg italic">table_chart</span>
                     </div>
-                    <h3 class="font-bold text-slate-800">Raw Data</h3>
+                    <h3 class="text-xs font-mono font-black text-slate-900 uppercase tracking-[0.2em]">Source_Matrix_Raw</h3>
                 </div>
-                <div class="overflow-x-auto">
+                <div class="overflow-x-auto border-t-2 border-slate-900 pt-4">
                     <DataTable />
                 </div>
             </div>
@@ -1821,17 +1762,17 @@
 <style>
     :global(.tooltip) {
         position: absolute;
-        text-align: center;
-        padding: 8px 12px;
-        font-size: 12px;
-        font-weight: 500;
-        background: #1e293b;
-        color: white;
-        border-radius: 8px;
+        text-align: left;
+        padding: 10px 14px;
+        font-family: ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        background: #ffffff;
+        color: #0f172a;
+        border: 2px solid #0f172a;
         pointer-events: none;
         opacity: 0;
-        transition: opacity 0.2s;
-        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        transition: opacity 0.1s;
         z-index: 50;
     }
 </style>

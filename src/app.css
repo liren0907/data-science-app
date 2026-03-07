@@ -8,14 +8,14 @@
 	--font-body: 'Inter', Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
 		Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 	--font-mono: 'Fira Mono', monospace;
-	--color-bg-0: #f8fafc;
-	--color-bg-1: #f1f5f9;
-	--color-bg-2: #e2e8f0;
-	--color-theme-1: #3b82f6;
-	--color-theme-2: #1d4ed8;
-	--color-accent: #8b5cf6;
-	--color-text: #1e293b;
-	--color-text-light: #64748b;
+	--color-bg-0: #ffffff;
+	--color-bg-1: #ffffff;
+	--color-bg-2: #f8fafc;
+	--color-theme-1: #eab308; /* Science Yellow */
+	--color-theme-2: #ca8a04;
+	--color-accent: #3b82f6; /* Logic Blue */
+	--color-text: #0f172a;
+	--color-text-light: #475569;
 	--column-width: 42rem;
 	--column-margin-top: 4rem;
 	font-family: var(--font-body);
@@ -25,19 +25,18 @@
 body {
 	min-height: 100vh;
 	margin: 0;
-	background-attachment: fixed;
-	background-color: var(--color-bg-1);
-	background-size: 100vw 100vh;
-	background-image: radial-gradient(50% 50% at 50% 50%,
-			rgba(255, 255, 255, 0.75) 0%,
-			rgba(255, 255, 255, 0) 100%),
-		linear-gradient(180deg, var(--color-bg-0) 0%, var(--color-bg-1) 15%, var(--color-bg-2) 50%);
+	background-color: #ffffff;
+	background-image: 
+		linear-gradient(to right, #f1f5f9 1px, transparent 1px),
+		linear-gradient(to bottom, #f1f5f9 1px, transparent 1px);
+	background-size: 40px 40px;
 }
 
 h1,
 h2,
-p {
-	font-weight: 400;
+h3 {
+	font-weight: 700;
+	letter-spacing: -0.025em;
 }
 
 p {
@@ -92,30 +91,9 @@ button:focus:not(:focus-visible) {
 	outline: none;
 }
 
-/* Global button styles */
-.btn {
-	@apply px-4 py-2 rounded-md font-medium transition-all duration-200 ease-in-out;
-	background: var(--color-theme-1);
-	color: white;
-}
-
-.btn:hover {
-	@apply transform scale-105;
-	background: var(--color-theme-2);
-}
-
-.btn-secondary {
-	@apply bg-gray-200 text-gray-800;
-}
-
-.btn-secondary:hover {
-	@apply bg-gray-300;
-}
-
-/* Card styles */
-.card {
-	@apply bg-white rounded-lg shadow-md p-6;
-	border: 1px solid var(--color-bg-2);
+/* Container styles */
+.container-custom {
+	@apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
 }
 
 /* Container styles */
