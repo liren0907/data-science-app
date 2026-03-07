@@ -6,6 +6,7 @@
 
     const menuItems = [
         { href: "/dashboard", label: "Dashboard", icon: "dashboard" },
+        { href: "/table", label: "Table Workspace", icon: "table_view" },
         {
             href: "/data-visualization",
             label: "Data Visualization",

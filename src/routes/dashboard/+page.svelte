@@ -1,6 +1,5 @@
 <script lang="ts">
-    import { onMount } from "svelte";
-    import { csvDataStore } from "$lib/stores/csvDataStore.js";
+    import { csvDataStore, csvDataActions } from "$lib/stores/csvDataStore.js";
     import { goto } from "$app/navigation";
     import { invoke } from "@tauri-apps/api/core";
     import Button from "$lib/components/ui/Button.svelte";
@@ -8,11 +7,12 @@
     import Card from "$lib/components/ui/Card.svelte";
 
     interface FileInfo {
+        id?: string;
         name: string;
         path: string;
-        size: string;
-        type: string;
+        size: string | number;
         uploadedAt: string;
+        rowCount?: number;
     }
 
     let files: FileInfo[] = [];
@@ -27,74 +27,31 @@
         if ($csvDataStore && $csvDataStore.files) {
             files = $csvDataStore.files;
             stats.totalFiles = files.length;
-
-            // Calculate total rows across all loaded files
-            let rowCount = 0;
-            if ($csvDataStore.parsedData) {
-                $csvDataStore.parsedData.forEach((data) => {
-                    if (data && Array.isArray(data)) {
-                        rowCount += data.length;
-                    }
-                });
-            }
-            stats.totalRows = rowCount;
+            stats.totalRows = files.reduce(
+                (count, file) => count + (file.rowCount || 0),
+                0,
+            );
 
             if (files.length > 0) {
-                // Find the most recently added file
-                const lastFile = files[files.length - 1];
+                const lastFile = files[0];
                 stats.lastActivity = `Loaded ${lastFile.name}`;
             }
         }
     }
 
-    function navigateToViz() {
-        goto("/data-visualization");
+    function navigateToTable() {
+        goto("/table");
     }
 
     async function loadSampleData() {
         try {
-            // Generate sample CSV file
-            const filePath = await invoke("generate_sample_csv");
-            console.log("Sample file generated at:", filePath);
-
-            // Read and load the CSV file
-            const result = await invoke("read_csv_file", { filePath });
-
-            // Add to store
-            csvDataStore.update((store: any) => {
-                const newFiles = [
-                    ...store.files,
-                    {
-                        name: "Sample Data",
-                        path: filePath,
-                        size: "Sample",
-                        type: "text/csv",
-                        uploadedAt: new Date().toISOString(),
-                    },
-                ];
-
-                const newParsedData = [...(store.parsedData || []), result.data];
-                const newHeaders = [...(store.headers || []), result.headers];
-
-                return {
-                    ...store,
-                    files: newFiles,
-                    parsedData: newParsedData,
-                    headers: newHeaders,
-                };
-            });
-
-            // Navigate to visualization
-            goto("/data-visualization");
+            const result = await invoke("generate_sample_csv_and_load");
+            csvDataActions.loadTableResult(result);
+            goto(`/table?fileId=${result.file_id}`);
         } catch (error) {
             console.error("Failed to load sample data:", error);
             alert("Failed to load sample data: " + error);
         }
-    }
-
-    function formatDate(date) {
-        if (!date) return "-";
-        return new Date(date).toLocaleString();
     }
 </script>
 
@@ -116,9 +73,9 @@
                     Initialize new analysis or load sample parameters.
                 </p>
                 <div class="flex gap-4">
-                    <Button variant="primary" onclick={navigateToViz} class="px-8 py-3 text-lg font-black uppercase tracking-tighter italic">
-                        <Icon name="add_chart" class="mr-2" />
-                        New Analysis
+                    <Button variant="primary" onclick={navigateToTable} class="px-8 py-3 text-lg font-black uppercase tracking-tighter italic">
+                        <Icon name="table_view" class="mr-2" />
+                        Open Table
                     </Button>
                     <Button variant="outline" onclick={loadSampleData} class="text-white border-white hover:bg-white hover:text-slate-900 px-8 py-3 text-lg font-black uppercase tracking-tighter italic">
                         <Icon name="science" class="mr-2" />
@@ -140,7 +97,7 @@
                 </h3>
             </div>
             <div class="mt-4 pt-4 border-t border-slate-900/20">
-                <Button variant="ghost" size="sm" class="w-full text-slate-900 font-black uppercase tracking-tighter italic hover:bg-slate-900 hover:text-white" onclick={navigateToViz}>
+                <Button variant="ghost" size="sm" class="w-full text-slate-900 font-black uppercase tracking-tighter italic hover:bg-slate-900 hover:text-white" onclick={navigateToTable}>
                     System Workspace →
                 </Button>
             </div>
@@ -204,7 +161,7 @@
                     <h3 class="text-sm font-black uppercase tracking-widest italic">Inventory Matrix // Recent Datasets</h3>
                 </div>
                 <div class="flex items-center gap-4">
-                    <Button variant="ghost" size="sm" class="text-yellow-400 font-black uppercase tracking-tighter text-xs italic hover:bg-yellow-400 hover:text-slate-900 p-1 px-2" onclick={navigateToViz}>
+                    <Button variant="ghost" size="sm" class="text-yellow-400 font-black uppercase tracking-tighter text-xs italic hover:bg-yellow-400 hover:text-slate-900 p-1 px-2" onclick={navigateToTable}>
                         Access All Registry
                     </Button>
                 </div>
@@ -252,7 +209,7 @@
                                         </span>
                                     </td>
                                     <td class="pr-6 text-right">
-                                        <Button variant="primary" size="sm" class="px-4 font-black uppercase tracking-tighter text-xs italic" onclick={navigateToViz}>
+                                        <Button variant="primary" size="sm" class="px-4 font-black uppercase tracking-tighter text-xs italic" onclick={() => goto(file.id ? `/table?fileId=${file.id}` : "/table")}>
                                             Execute
                                         </Button>
                                     </td>

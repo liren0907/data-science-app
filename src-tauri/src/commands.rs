@@ -73,6 +73,13 @@ pub fn run() {
             data_science::export_to_csv,
             data_science::perform_data_science,
             data_science::open_file_location,
+            data_science::import_csv_to_store,
+            data_science::get_table_page,
+            data_science::get_table_schema,
+            data_science::update_table_cell,
+            data_science::insert_table_row,
+            data_science::delete_table_rows,
+            data_science::export_table_csv,
             // Store-backed CSV commands
             data_science::load_csv_into_store,
             data_science::query_csv_data,
@@ -83,6 +90,7 @@ pub fn run() {
             data_science::cleanup_dragged_file,
             // Sample Data
             data_science::generate_sample_csv,
+            data_science::generate_sample_csv_and_load,
         ])
         .run(context)
         .expect("error while running tauri application");

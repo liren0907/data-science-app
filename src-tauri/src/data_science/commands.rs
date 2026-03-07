@@ -1,7 +1,10 @@
 // Allow dead code for Tauri command functions that are registered but not directly called
 #[allow(dead_code)]
 // Import data analysis library types
-use data_science::{CSVLoadResult, DataPage, DataQuery};
+use data_science::{
+    CSVLoadResult, DataPage, DataQuery, DeleteTableRowsInput, ExportTableInput, InsertTableRowInput, TableLoadResult,
+    TablePage, TableQuery, UpdateTableCellInput,
+};
 
 // CSV File Operations
 
@@ -49,13 +52,66 @@ pub async fn perform_data_science(
 
 #[tauri::command]
 pub async fn open_file_location(file_path: String) -> Result<(), String> {
-    // For now, just return success. In a real implementation,
-    // you might use Tauri's shell API to open the file location
-    println!("Opening file location: {}", file_path);
+    let target = std::path::Path::new(&file_path);
+    let location = if target.is_dir() {
+        target.to_path_buf()
+    } else {
+        target.parent().unwrap_or(target).to_path_buf()
+    };
+
+    #[cfg(target_os = "macos")]
+    let mut command = std::process::Command::new("open");
+    #[cfg(target_os = "windows")]
+    let mut command = {
+        let mut cmd = std::process::Command::new("explorer");
+        cmd
+    };
+    #[cfg(all(not(target_os = "macos"), not(target_os = "windows")))]
+    let mut command = std::process::Command::new("xdg-open");
+
+    command.arg(location);
+    command
+        .spawn()
+        .map_err(|error| format!("Failed to open file location: {}", error))?;
     Ok(())
 }
 
 // Backend-Centric CSV Data Management Commands
+
+#[tauri::command]
+pub fn import_csv_to_store(file_path: String) -> Result<TableLoadResult, String> {
+    data_science::import_csv_to_store(&file_path)
+}
+
+#[tauri::command]
+pub fn get_table_page(query: TableQuery) -> Result<TablePage, String> {
+    data_science::get_table_page(&query)
+}
+
+#[tauri::command]
+pub fn get_table_schema(file_id: String) -> Result<Vec<data_science::TableColumnSchema>, String> {
+    data_science::get_table_schema(&file_id)
+}
+
+#[tauri::command]
+pub fn update_table_cell(input: UpdateTableCellInput) -> Result<data_science::TableRow, String> {
+    data_science::update_table_cell(&input)
+}
+
+#[tauri::command]
+pub fn insert_table_row(input: InsertTableRowInput) -> Result<data_science::TableRow, String> {
+    data_science::insert_table_row(&input)
+}
+
+#[tauri::command]
+pub fn delete_table_rows(input: DeleteTableRowsInput) -> Result<usize, String> {
+    data_science::delete_table_rows(&input)
+}
+
+#[tauri::command]
+pub fn export_table_csv(input: ExportTableInput) -> Result<(), String> {
+    data_science::export_table_csv(&input)
+}
 
 #[tauri::command]
 pub fn load_csv_into_store(file_path: String) -> Result<CSVLoadResult, String> {
@@ -146,4 +202,10 @@ pub async fn generate_sample_csv() -> Result<String, String> {
         .map_err(|e| format!("Failed to generate sample CSV: {}", e))?;
 
     Ok(path_str)
+}
+
+#[tauri::command]
+pub async fn generate_sample_csv_and_load() -> Result<TableLoadResult, String> {
+    let file_path = generate_sample_csv().await?;
+    data_science::import_csv_to_store(&file_path)
 }

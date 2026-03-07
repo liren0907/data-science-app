@@ -1,9 +1,9 @@
 <script lang="ts">
-    import { onMount } from "svelte";
+    import { goto } from "$app/navigation";
     import { invoke } from "@tauri-apps/api/core";
     import { open } from "@tauri-apps/plugin-dialog";
 
-    import { csvDataStore, csvDataActions } from "$lib/stores/csvDataStore.js";
+    import { csvDataActions } from "$lib/stores/csvDataStore.js";
     import { fileStore, fileActions } from "$lib/stores/fileStore.js";
     import { uiStateActions } from "$lib/stores/uiStateStore.js";
 
@@ -172,276 +172,63 @@
 
     // Process a single file
     async function processSingleFile(file: any) {
-        // Validate file object
         if (!file || typeof file !== "object") {
             throw new Error("Invalid file object provided");
         }
 
-        // Generate tempFileId immediately to ensure it's always available for error handling
-        const tempFileId =
-            Date.now().toString() +
-            "_" +
-            Math.random().toString(36).substr(2, 9);
         const fileName =
             file?.name || file?.path?.split("/").pop() || "unknown_file.csv";
         const filePath = file?.path || file?.name;
 
         if (!filePath) {
-            // Even if filePath is missing, we still have fileId for error handling
-            console.error(
-                "File path missing for file:",
-                fileName,
-                "tempFileId:",
-                tempFileId,
-            );
             throw new Error("File path is required but not provided");
         }
 
+        const pendingFileId = csvDataActions.addFile({
+            name: fileName,
+            path: filePath,
+            size: file?.size || 0,
+        });
+
         try {
-            // Update UI state
             uiStateActions.setLoading(true, `Processing ${fileName}...`);
-
-            // Add file to stores
-            // Add file to store and get the actual fileId
-            const fileId = csvDataActions.addFile({
-                name: fileName,
-                path: filePath,
-                size: file?.size || 0,
-            });
-
-            fileActions.addUploadedFile(fileId, file);
+            fileActions.addUploadedFile(pendingFileId, file);
             fileActions.updateProcessingStatus(
-                fileId,
+                pendingFileId,
                 "processing",
-                0,
-                "Reading file...",
+                20,
+                "Importing through Rust backend...",
             );
 
-            // Read file content first (this gives us all the data we need)
-            let fileContent;
-            try {
-                fileActions.updateProcessingStatus(
-                    fileId,
-                    "processing",
-                    30,
-                    "Reading file content...",
-                );
-                fileContent = await invoke("read_csv_file", {
-                    filePath: filePath,
-                });
-                fileActions.updateProcessingStatus(
-                    fileId,
-                    "processing",
-                    50,
-                    "File loaded successfully",
-                );
-            } catch (error: any) {
-                const errorMessage =
-                    error?.message || error || "Failed to read file content";
-                fileActions.updateProcessingStatus(
-                    fileId,
-                    "failed",
-                    0,
-                    errorMessage,
-                );
-                throw new Error(`Failed to read file content: ${errorMessage}`);
-            }
-
-            // Validate CSV file using Rust backend
-            let validationResult;
-            try {
-                fileActions.updateProcessingStatus(
-                    fileId,
-                    "processing",
-                    60,
-                    "Validating file format...",
-                );
-                validationResult = await invoke("validate_csv_file", {
-                    filePath: filePath,
-                });
-                fileActions.updateProcessingStatus(
-                    fileId,
-                    "processing",
-                    70,
-                    "File validated successfully",
-                );
-            } catch (error: any) {
-                const errorMessage =
-                    error?.message || error || "Failed to validate file";
-                fileActions.updateProcessingStatus(
-                    fileId,
-                    "failed",
-                    0,
-                    errorMessage,
-                );
-                throw new Error(`Failed to validate file: ${errorMessage}`);
-            }
-
-            // Analyze CSV columns using Rust backend
-            let columnAnalysis;
-            try {
-                fileActions.updateProcessingStatus(
-                    fileId,
-                    "processing",
-                    80,
-                    "Analyzing columns...",
-                );
-                columnAnalysis = await invoke("analyze_csv_columns", {
-                    filePath: filePath,
-                });
-                fileActions.updateProcessingStatus(
-                    fileId,
-                    "processing",
-                    90,
-                    "Column analysis complete",
-                );
-            } catch (error: any) {
-                const errorMessage =
-                    error?.message || error || "Failed to analyze columns";
-                fileActions.updateProcessingStatus(
-                    fileId,
-                    "failed",
-                    0,
-                    errorMessage,
-                );
-                throw new Error(`Failed to analyze columns: ${errorMessage}`);
-            }
-
-            // Optional: Skip data quality check for better performance
-            let qualityReport = {
-                valid_rows: fileContent.content.split("\n").length - 1,
-                issues: [],
-            };
-
-            // Prepare column definitions from Rust backend analysis
-            const columns = columnAnalysis.map((col) => ({
-                id: col.name,
-                name: col.name,
-                type: col.data_type,
-                nullable: col.nullable,
-                uniqueCount: col.unique_count,
-                nullPercentage: col.null_percentage,
-                sampleValues: col.sample_values,
-            }));
-
-            // Update file information with correct counts
-            csvDataActions.updateFile(fileId, {
-                rowCount: validationResult.estimated_rows,
-                columnCount: validationResult.column_count,
+            const result = await invoke("import_csv_to_store", {
+                filePath,
             });
 
-            // Parse CSV content for table display
-            // For now, we'll use the raw content and parse it on frontend
-            // TODO: Replace with Rust backend parsing when ready
-            if (!fileContent || !fileContent.content) {
-                throw new Error("File content is not available");
-            }
+            csvDataActions.removeFile(pendingFileId);
+            csvDataActions.loadTableResult(result);
+            fileActions.removeFile(pendingFileId);
 
-            const contentLines = fileContent.content
-                .split("\n")
-                .filter((line) => line.trim());
-            const headerRow = contentLines[0];
-            const dataRows = contentLines.slice(1);
-
-            // Parse data rows into objects
-            const parsedData = dataRows.map((row, index) => {
-                const values = row.split(",");
-                const obj = { id: index };
-                columns.forEach((col, colIndex) => {
-                    obj[col.id] =
-                        colIndex < values.length
-                            ? values[colIndex].trim()
-                            : null;
-                });
-                return obj;
-            });
-
-            csvDataActions.setParsedData(fileId, parsedData, columns);
-            csvDataActions.setFileStats(fileId, {
-                validationResult,
-                columnAnalysis,
-                qualityReport,
-                fileContent,
-            });
-
-            // Update file status
-            fileActions.updateProcessingStatus(
-                fileId,
-                "completed",
-                100,
-                "Complete",
-            );
-            fileActions.setFileMetadata(fileId, {
-                path: filePath,
-                size: fileContent?.file_size || file?.size || 0,
-                delimiter:
-                    fileContent?.delimiter ||
-                    validationResult?.delimiter ||
-                    ",",
-                encoding: validationResult?.encoding || "UTF-8",
-                hasHeaders: validationResult?.has_headers || true,
-                created:
-                    fileContent?.metadata?.created || new Date().toISOString(),
-                modified:
-                    fileContent?.metadata?.modified || new Date().toISOString(),
-            });
-
-            // Set as current file if it's the first one
-            // Use a simple approach to avoid closure issues
-            try {
-                // We'll set this as current file - the store can handle checking if it's the first one
-                csvDataActions.setCurrentFile(fileId);
-            } catch (error) {
-                console.error("Error setting current file:", error);
-                // This is not critical, so we don't throw
-            }
-
-            // Dashboard layout - table will automatically appear when data is loaded
-            // No need to switch tabs in the new dashboard design
+            await goto(`/table?fileId=${result.file_id}`);
         } catch (error: any) {
-            console.error("Error processing file:", fileName, "Error:", error);
-            console.error("Error type:", typeof error);
-            console.error("Error constructor:", error?.constructor?.name);
-
             const errorMessage =
                 error?.message || String(error) || "Unknown error";
 
             try {
-                // Safely update file status - use tempFileId if fileId is not available
-                const currentFileId =
-                    typeof fileId !== "undefined" ? fileId : tempFileId;
-                console.error("Error occurred with details:", {
-                    fileId: currentFileId,
-                    tempFileId: tempFileId,
-                    fileName: fileName,
-                    hasFileId: typeof fileId !== "undefined",
-                    hasTempFileId: typeof tempFileId !== "undefined",
-                });
-
-                if (currentFileId && typeof currentFileId === "string") {
-                    fileActions.updateProcessingStatus(
-                        currentFileId,
-                        "failed",
-                        0,
-                        errorMessage,
-                    );
-                    csvDataActions.removeFile(currentFileId);
-                } else {
-                    console.error(
-                        "Invalid fileId for error handling:",
-                        currentFileId,
-                    );
-                }
+                fileActions.updateProcessingStatus(
+                    pendingFileId,
+                    "failed",
+                    0,
+                    errorMessage,
+                );
+                csvDataActions.removeFile(pendingFileId);
             } catch (storeError) {
                 console.error("Error updating file status:", storeError);
-                // Don't throw this error as it's secondary to the main processing error
             }
 
-            // Create a new error to avoid any corruption of the original error object
             const newError = new Error(
                 "Failed to process file " + fileName + ": " + errorMessage,
             );
-            newError.cause = error; // Preserve original error
+            newError.cause = error;
             throw newError;
         } finally {
             uiStateActions.setLoading(false);
