@@ -7,7 +7,14 @@
 
     import Button from "$lib/components/ui/Button.svelte";
     import Card from "$lib/components/ui/Card.svelte";
+    import EmptyState from "$lib/components/ui/EmptyState.svelte";
     import Icon from "$lib/components/ui/Icon.svelte";
+    import Input from "$lib/components/ui/Input.svelte";
+    import SectionHeader from "$lib/components/ui/SectionHeader.svelte";
+    import Select from "$lib/components/ui/Select.svelte";
+    import StatCard from "$lib/components/ui/StatCard.svelte";
+    import TableShell from "$lib/components/ui/TableShell.svelte";
+    import Toolbar from "$lib/components/ui/Toolbar.svelte";
     import { csvDataActions, csvDataStore } from "$lib/stores/csvDataStore.js";
     import { uiStateActions } from "$lib/stores/uiStateStore.js";
 
@@ -121,6 +128,7 @@
         ? columnFilters[toolColumnId] || {}
         : {};
     $: activeFiltersCount = buildFilters().length;
+    $: activeDatasetLabel = currentFile?.name || "Active Session";
 
     $: if (currentSchema.length > 0) {
         if (
@@ -726,628 +734,588 @@
 </svelte:head>
 
 <div class="max-w-[1600px] mx-auto p-6 space-y-6">
-    <Card class="border-2 border-slate-900 bg-slate-900 text-white">
-        <div class="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
-            <div class="space-y-3">
-                <div class="text-xs uppercase tracking-[0.2em] text-yellow-400 font-black">
-                    Sheet Workspace
-                </div>
-                <div>
-                    <h1 class="text-4xl md:text-5xl font-black uppercase italic tracking-tight">
-                        Table Control Deck
-                    </h1>
-                    <p class="text-slate-300 max-w-2xl">
-                        A cleaner sheet view in the center, with filters, column
-                        tools, and editing controls moved into the side panel.
-                    </p>
-                </div>
-            </div>
+    <Card class="bg-slate-900 text-white" bodyClass="p-5 md:p-6">
+        {#snippet children()}
+            <Toolbar>
+                {#snippet lead()}
+                    <SectionHeader
+                        eyebrow="Sheet Workspace"
+                        title="Table Control Deck"
+                        inverted={true}
+                    />
+                {/snippet}
 
-            <div class="flex flex-wrap gap-3">
-                <Button variant="primary" onclick={importCsv}>
-                    <Icon name="upload_file" class="mr-2" />
-                    Import CSV
-                </Button>
-                <Button
-                    variant="outline"
-                    class="text-white border-white hover:bg-white hover:text-slate-900"
-                    onclick={loadSampleData}
-                >
-                    <Icon name="science" class="mr-2" />
-                    Sample Data
-                </Button>
-                <Button
-                    variant="ghost"
-                    class="text-yellow-400 hover:bg-yellow-400 hover:text-slate-900"
-                    onclick={exportCurrentView}
-                    disabled={!currentFileId}
-                >
-                    <Icon name="download" class="mr-2" />
-                    Export
-                </Button>
-                <Button
-                    variant="ghost"
-                    class="text-white hover:bg-white hover:text-slate-900"
-                    onclick={() => goto("/data-visualization")}
-                >
-                    <Icon name="analytics" class="mr-2" />
-                    Visualization
-                </Button>
-            </div>
-        </div>
+                {#snippet actions()}
+                    <Button variant="primary" size="lg" onclick={importCsv}>
+                        <Icon name="upload_file" />
+                        Import CSV
+                    </Button>
+                    <Button
+                        variant="outline"
+                        size="lg"
+                        class="text-white border-white hover:bg-white hover:text-slate-900"
+                        onclick={loadSampleData}
+                    >
+                        <Icon name="science" />
+                        Sample Data
+                    </Button>
+                {/snippet}
+            </Toolbar>
+        {/snippet}
     </Card>
 
     {#if errorMessage}
-        <div class="border-2 border-red-700 bg-red-50 text-red-700 px-4 py-3 font-medium">
-            {errorMessage}
-        </div>
+        <Card class="border-red-700 bg-red-50 text-red-700" bodyClass="py-4">
+            {#snippet children()}
+                <p class="m-0 font-medium">{errorMessage}</p>
+            {/snippet}
+        </Card>
     {/if}
 
     <div class="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_360px] gap-6">
         <div class="space-y-6 min-w-0">
-            <Card title="Sheet" class="border-2 border-slate-900 p-0 overflow-hidden">
-                {#if !currentFileId}
-                    <div class="p-12 text-center text-slate-500">
-                        <p class="font-bold uppercase tracking-wide">No dataset loaded</p>
-                        <p class="mt-2">Import a CSV or generate sample data to begin.</p>
-                    </div>
-                {:else}
-                    <div class="border-b border-slate-200 px-4 py-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between bg-slate-50">
-                        <div>
-                            <div class="text-xs uppercase tracking-[0.2em] font-black text-slate-500">
-                                Active Dataset
-                            </div>
-                            <div class="text-lg font-black text-slate-900">
-                                {currentFile?.name || "Active Session"}
-                            </div>
-                        </div>
+            <TableShell
+                title="Sheet"
+                eyebrow="Active Dataset"
+                subtitle={`${activeDatasetLabel}${currentFile ? ` // ${currentFile.rowCount || currentPage?.total_rows || 0} rows` : ""}`}
+            >
+                {#snippet actions()}
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onclick={exportCurrentView}
+                        disabled={!currentFileId}
+                    >
+                        <Icon name="download" />
+                        Export
+                    </Button>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onclick={deleteSelected}
+                        disabled={selectedRows.length === 0}
+                    >
+                        <Icon name="delete" />
+                        Delete Selected
+                    </Button>
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onclick={clearQueryControls}
+                        disabled={!searchInput && activeFiltersCount === 0 && !currentQuery?.sort}
+                    >
+                        <Icon name="filter_alt_off" />
+                        Reset Query
+                    </Button>
+                {/snippet}
 
-                        <div class="flex flex-wrap gap-2">
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                onclick={deleteSelected}
-                                disabled={selectedRows.length === 0}
-                            >
-                                <Icon name="delete" class="mr-2" />
-                                Delete Selected
-                            </Button>
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                onclick={clearQueryControls}
-                                disabled={!searchInput && activeFiltersCount === 0 && !currentQuery?.sort}
-                            >
-                                <Icon name="filter_alt_off" class="mr-2" />
-                                Reset Query
-                            </Button>
-                        </div>
-                    </div>
-
-                    <div class="overflow-x-auto bg-white">
-                        <table class="table table-pin-rows border-collapse w-full">
-                            <thead>
-                                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                                    <th class="w-14 text-center">#</th>
-                                    <th class="w-12 text-center">
-                                        <input
-                                            type="checkbox"
-                                            class="checkbox checkbox-sm rounded-none"
-                                            checked={currentPage?.rows?.length > 0 && selectedRows.length === currentPage.rows.length}
-                                            onchange={() => {
-                                                if (!currentFileId || !currentPage) return;
-                                                if (selectedRows.length === currentPage.rows.length) {
-                                                    csvDataActions.clearSelection(currentFileId);
-                                                } else {
-                                                    csvDataActions.setSelection(
-                                                        currentFileId,
-                                                        currentPage.rows.map((row: TableRow) => row.row_id),
-                                                    );
-                                                }
-                                            }}
-                                        />
-                                    </th>
-                                    {#each currentSchema as column}
-                                        <th class="uppercase text-[11px] tracking-wide font-black text-slate-500 min-w-[180px]">
-                                            <div class="flex items-center justify-between gap-3">
+                {#snippet children()}
+                    {#if !currentFileId}
+                        <EmptyState
+                            title="No Dataset Loaded"
+                            description="Import a CSV or generate sample data to begin working in the sheet."
+                            icon="table_rows"
+                        >
+                            {#snippet actions()}
+                                <Button variant="primary" onclick={importCsv}>
+                                    <Icon name="upload_file" />
+                                    Import CSV
+                                </Button>
+                                <Button variant="outline" onclick={loadSampleData}>
+                                    <Icon name="science" />
+                                    Sample Data
+                                </Button>
+                            {/snippet}
+                        </EmptyState>
+                    {:else}
+                        <div class="overflow-x-auto bg-white">
+                            <table class="table table-pin-rows border-collapse w-full">
+                                <thead>
+                                    <tr class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                                        <th class="w-14 text-center text-[11px] font-black uppercase tracking-[0.14em]">
+                                            #
+                                        </th>
+                                        <th class="w-12 text-center">
+                                            <input
+                                                type="checkbox"
+                                                class="checkbox checkbox-sm rounded-none"
+                                                checked={currentPage?.rows?.length > 0 && selectedRows.length === currentPage.rows.length}
+                                                onchange={() => {
+                                                    if (!currentFileId || !currentPage) return;
+                                                    if (selectedRows.length === currentPage.rows.length) {
+                                                        csvDataActions.clearSelection(currentFileId);
+                                                    } else {
+                                                        csvDataActions.setSelection(
+                                                            currentFileId,
+                                                            currentPage.rows.map((row: TableRow) => row.row_id),
+                                                        );
+                                                    }
+                                                }}
+                                            />
+                                        </th>
+                                        {#each currentSchema as column}
+                                            <th class="min-w-[180px] text-[11px] font-black uppercase tracking-[0.14em] text-slate-500">
                                                 <button
                                                     type="button"
-                                                    class="text-left hover:text-slate-900 transition-colors"
+                                                    class="flex w-full items-center justify-between gap-3 text-left hover:text-slate-900 transition-colors"
                                                     onclick={() => {
                                                         toolColumnId = column.id;
                                                         activeColumnId = column.id;
                                                     }}
                                                 >
-                                                    {column.name}
+                                                    <span>{column.name}</span>
+                                                    {#if currentQuery?.sort?.column === column.id}
+                                                        <span class="text-slate-900">
+                                                            {currentQuery.sort.direction === "asc"
+                                                                ? "↑"
+                                                                : "↓"}
+                                                        </span>
+                                                    {/if}
                                                 </button>
-                                                {#if currentQuery?.sort?.column === column.id}
-                                                    <span class="text-slate-900">
-                                                        {currentQuery.sort.direction === "asc"
-                                                            ? "↑"
-                                                            : "↓"}
-                                                    </span>
-                                                {/if}
-                                            </div>
-                                        </th>
-                                    {/each}
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {#each currentPage?.rows || [] as row, index}
-                                    <tr
-                                        class:bg-yellow-50={activeRowId === row.row_id}
-                                        class="border-b border-slate-100"
-                                    >
-                                        <td class="text-center text-xs font-mono text-slate-500">
-                                            {((currentPage?.current_page || 1) - 1) *
-                                                (currentPage?.page_size || DEFAULT_PAGE_SIZE) +
-                                                index +
-                                                1}
-                                        </td>
-                                        <td class="text-center">
-                                            <input
-                                                type="checkbox"
-                                                class="checkbox checkbox-sm rounded-none"
-                                                checked={selectedRows.includes(row.row_id)}
-                                                onchange={() => toggleSelectedRow(row.row_id)}
-                                            />
-                                        </td>
-                                        {#each currentSchema as column}
-                                            <td class="p-0 min-w-[180px]">
-                                                <button
-                                                    type="button"
-                                                    class:border-yellow-500={cellIsActive(row.row_id, column.id)}
-                                                    class:bg-yellow-100={cellIsActive(row.row_id, column.id)}
-                                                    class="w-full min-h-[44px] px-3 py-2 text-left align-top border border-transparent hover:bg-slate-50 transition-colors"
-                                                    onclick={() => selectCell(row.row_id, column.id)}
-                                                >
-                                                    <div class="truncate text-sm text-slate-900">
-                                                        {cellDisplayValue(row, column)}
-                                                    </div>
-                                                </button>
-                                            </td>
+                                            </th>
                                         {/each}
                                     </tr>
-                                {/each}
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="border-t-2 border-slate-900 px-4 py-3 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between bg-white">
-                        <div class="text-sm font-medium text-slate-600">
-                            {#if currentPage}
-                                Showing page {currentPage.current_page} of {currentPage.total_pages}
-                                ({currentPage.filtered_rows} filtered / {currentPage.total_rows} total)
-                            {/if}
+                                </thead>
+                                <tbody>
+                                    {#each currentPage?.rows || [] as row, index}
+                                        <tr
+                                            class:bg-yellow-50={activeRowId === row.row_id}
+                                            class="border-b border-slate-100"
+                                        >
+                                            <td class="text-center text-xs font-mono text-slate-500">
+                                                {((currentPage?.current_page || 1) - 1) *
+                                                    (currentPage?.page_size || DEFAULT_PAGE_SIZE) +
+                                                    index +
+                                                    1}
+                                            </td>
+                                            <td class="text-center">
+                                                <input
+                                                    type="checkbox"
+                                                    class="checkbox checkbox-sm rounded-none"
+                                                    checked={selectedRows.includes(row.row_id)}
+                                                    onchange={() => toggleSelectedRow(row.row_id)}
+                                                />
+                                            </td>
+                                            {#each currentSchema as column}
+                                                <td class="p-0 min-w-[180px]">
+                                                    <button
+                                                        type="button"
+                                                        class:border-yellow-500={cellIsActive(row.row_id, column.id)}
+                                                        class:bg-yellow-100={cellIsActive(row.row_id, column.id)}
+                                                        class="w-full min-h-[44px] px-3 py-2 text-left align-top border border-transparent hover:bg-slate-50 transition-colors"
+                                                        onclick={() => selectCell(row.row_id, column.id)}
+                                                    >
+                                                        <div class="truncate text-sm text-slate-900">
+                                                            {cellDisplayValue(row, column)}
+                                                        </div>
+                                                    </button>
+                                                </td>
+                                            {/each}
+                                        </tr>
+                                    {/each}
+                                </tbody>
+                            </table>
                         </div>
+                    {/if}
+                {/snippet}
 
-                        <div class="flex flex-wrap gap-2">
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                onclick={() => loadPage({ page: 1 })}
-                                disabled={!currentPage?.has_prev}
-                            >
-                                First
-                            </Button>
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                onclick={() => loadPage({ page: Math.max(1, (currentPage?.current_page || 1) - 1) })}
-                                disabled={!currentPage?.has_prev}
-                            >
-                                Previous
-                            </Button>
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                onclick={() => loadPage({ page: Math.min(currentPage?.total_pages || 1, (currentPage?.current_page || 1) + 1) })}
-                                disabled={!currentPage?.has_next}
-                            >
-                                Next
-                            </Button>
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                onclick={() => loadPage({ page: currentPage?.total_pages || 1 })}
-                                disabled={!currentPage?.has_next}
-                            >
-                                Last
-                            </Button>
-                        </div>
+                {#snippet footer()}
+                    <div class="text-sm font-medium text-slate-600">
+                        {#if currentPage}
+                            Showing page {currentPage.current_page} of {currentPage.total_pages}
+                            ({currentPage.filtered_rows} filtered / {currentPage.total_rows} total)
+                        {/if}
                     </div>
-                {/if}
-            </Card>
+                    <div class="flex flex-wrap gap-2">
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onclick={() => loadPage({ page: 1 })}
+                            disabled={!currentPage?.has_prev}
+                        >
+                            First
+                        </Button>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onclick={() =>
+                                loadPage({
+                                    page: Math.max(
+                                        1,
+                                        (currentPage?.current_page || 1) - 1,
+                                    ),
+                                })}
+                            disabled={!currentPage?.has_prev}
+                        >
+                            Previous
+                        </Button>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onclick={() =>
+                                loadPage({
+                                    page: Math.min(
+                                        currentPage?.total_pages || 1,
+                                        (currentPage?.current_page || 1) + 1,
+                                    ),
+                                })}
+                            disabled={!currentPage?.has_next}
+                        >
+                            Next
+                        </Button>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onclick={() =>
+                                loadPage({ page: currentPage?.total_pages || 1 })}
+                            disabled={!currentPage?.has_next}
+                        >
+                            Last
+                        </Button>
+                    </div>
+                {/snippet}
+            </TableShell>
         </div>
 
         <div class="space-y-6">
-            <Card title="Workspace" class="border-2 border-slate-900">
-                <div class="space-y-4">
-                    <label class="block">
-                        <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-                            Dataset
-                        </span>
-                        <select
-                            class="select select-bordered border-2 border-slate-900 rounded-none w-full mt-1"
-                            value={currentFileId || ""}
-                            onchange={(event) =>
-                                selectDataset(
-                                    (event.target as HTMLSelectElement).value,
-                                )}
-                        >
-                            <option value="" disabled selected={!currentFileId}>
-                                Select dataset
-                            </option>
-                            {#each files as file}
-                                <option value={file.id}>{file.name}</option>
-                            {/each}
-                        </select>
-                    </label>
+            <div class="grid grid-cols-2 gap-4">
+                <StatCard
+                    label="Rows"
+                    value={currentFile?.rowCount || currentPage?.total_rows || 0}
+                    meta="Session total"
+                    icon="table_rows"
+                />
+                <StatCard
+                    label="Columns"
+                    value={currentFile?.columnCount || currentSchema.length}
+                    meta="Schema width"
+                    icon="view_column"
+                    tone="accent"
+                />
+                <StatCard
+                    label="Dirty"
+                    value={$csvDataStore.isDirty.get(currentFileId) ? "Yes" : "No"}
+                    meta="Unsaved edits"
+                    icon="edit_note"
+                    tone="warn"
+                    class="col-span-1"
+                />
+                <StatCard
+                    label="Sort"
+                    value={sortLabel()}
+                    meta={`${activeFiltersCount} filters`}
+                    icon="swap_vert"
+                    tone="dark"
+                    class="col-span-1"
+                />
+            </div>
 
-                    {#if currentFile}
-                        <div class="grid grid-cols-2 gap-3 text-sm">
-                            <div class="border border-slate-200 p-3">
-                                <div class="text-[11px] uppercase tracking-wide font-black text-slate-500">
-                                    Rows
-                                </div>
-                                <div class="mt-1 font-mono text-slate-900">
-                                    {currentFile.rowCount || currentPage?.total_rows || 0}
-                                </div>
-                            </div>
-                            <div class="border border-slate-200 p-3">
-                                <div class="text-[11px] uppercase tracking-wide font-black text-slate-500">
-                                    Columns
-                                </div>
-                                <div class="mt-1 font-mono text-slate-900">
-                                    {currentFile.columnCount || currentSchema.length}
-                                </div>
-                            </div>
-                            <div class="border border-slate-200 p-3">
-                                <div class="text-[11px] uppercase tracking-wide font-black text-slate-500">
-                                    Dirty
-                                </div>
-                                <div class="mt-1 font-mono text-slate-900">
-                                    {$csvDataStore.isDirty.get(currentFileId) ? "Yes" : "No"}
-                                </div>
-                            </div>
-                            <div class="border border-slate-200 p-3">
-                                <div class="text-[11px] uppercase tracking-wide font-black text-slate-500">
-                                    Sort
-                                </div>
-                                <div class="mt-1 text-slate-900 text-xs">
-                                    {sortLabel()}
-                                </div>
-                            </div>
-                        </div>
-                    {/if}
-                </div>
+            <Card
+                eyebrow="Workspace"
+                title="Dataset"
+                subtitle="Switch the active backend session and review current workspace state."
+            >
+                {#snippet children()}
+                    <Select
+                        label="Dataset"
+                        value={currentFileId || ""}
+                        onchange={(event) =>
+                            selectDataset(
+                                (event.target as HTMLSelectElement).value,
+                            )}
+                    >
+                        <option value="" disabled selected={!currentFileId}>
+                            Select dataset
+                        </option>
+                        {#each files as file}
+                            <option value={file.id}>{file.name}</option>
+                        {/each}
+                    </Select>
+                {/snippet}
             </Card>
 
-            <Card title="Query" class="border-2 border-slate-900">
-                <div class="space-y-4">
-                    <label class="block">
-                        <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-                            Global Search
-                        </span>
-                        <input
-                            class="input input-bordered border-2 border-slate-900 rounded-none w-full mt-1"
-                            type="text"
-                            placeholder="Search every column..."
-                            value={searchInput}
-                            oninput={(event) =>
-                                updateSearch(
-                                    (event.target as HTMLInputElement).value,
-                                )}
-                        />
-                    </label>
+            <Card
+                eyebrow="Query"
+                title="Search, Sort, Pagination"
+                subtitle="All query operations are executed server-side through the Rust backend."
+            >
+                {#snippet children()}
+                    <Input
+                        label="Global Search"
+                        placeholder="Search every column..."
+                        value={searchInput}
+                        oninput={(event) =>
+                            updateSearch(
+                                (event.target as HTMLInputElement).value,
+                            )}
+                    />
 
-                    <div class="grid grid-cols-2 gap-3">
-                        <label class="block">
-                            <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-                                Page Size
-                            </span>
-                            <select
-                                class="select select-bordered border-2 border-slate-900 rounded-none w-full mt-1"
-                                value={currentQuery?.page_size || DEFAULT_PAGE_SIZE}
-                                onchange={(event) =>
-                                    loadPage({
-                                        page: 1,
-                                        page_size: Number(
-                                            (
-                                                event.target as HTMLSelectElement
-                                            ).value,
-                                        ),
-                                    })}
-                            >
-                                <option value={10}>10</option>
-                                <option value={25}>25</option>
-                                <option value={50}>50</option>
-                                <option value={100}>100</option>
-                            </select>
-                        </label>
-
-                        <label class="block">
-                            <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-                                Sort Column
-                            </span>
-                            <select
-                                class="select select-bordered border-2 border-slate-900 rounded-none w-full mt-1"
-                                value={currentQuery?.sort?.column || ""}
-                                onchange={(event) =>
-                                    updateSort(
+                    <div class="grid grid-cols-2 gap-4">
+                        <Select
+                            label="Page Size"
+                            value={String(currentQuery?.page_size || DEFAULT_PAGE_SIZE)}
+                            onchange={(event) =>
+                                loadPage({
+                                    page: 1,
+                                    page_size: Number(
                                         (
                                             event.target as HTMLSelectElement
                                         ).value,
-                                        currentQuery?.sort?.direction || "asc",
-                                    )}
-                            >
-                                <option value="">None</option>
-                                {#each currentSchema as column}
-                                    <option value={column.id}>{column.name}</option>
-                                {/each}
-                            </select>
-                        </label>
-                    </div>
+                                    ),
+                                })}
+                        >
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </Select>
 
-                    <label class="block">
-                        <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-                            Sort Direction
-                        </span>
-                        <select
-                            class="select select-bordered border-2 border-slate-900 rounded-none w-full mt-1"
-                            value={currentQuery?.sort?.direction || "asc"}
-                            disabled={!currentQuery?.sort?.column}
+                        <Select
+                            label="Sort Column"
+                            value={currentQuery?.sort?.column || ""}
                             onchange={(event) =>
                                 updateSort(
-                                    currentQuery?.sort?.column || "",
                                     (
                                         event.target as HTMLSelectElement
                                     ).value,
+                                    currentQuery?.sort?.direction || "asc",
                                 )}
                         >
-                            <option value="asc">Ascending</option>
-                            <option value="desc">Descending</option>
-                        </select>
-                    </label>
+                            <option value="">None</option>
+                            {#each currentSchema as column}
+                                <option value={column.id}>{column.name}</option>
+                            {/each}
+                        </Select>
+                    </div>
 
-                    <div class="flex items-center justify-between border border-slate-200 p-3">
-                        <div>
-                            <div class="text-[11px] uppercase tracking-wide font-black text-slate-500">
-                                Active Filters
-                            </div>
-                            <div class="text-slate-900 font-mono mt-1">
-                                {activeFiltersCount}
-                            </div>
-                        </div>
+                    <Select
+                        label="Sort Direction"
+                        value={currentQuery?.sort?.direction || "asc"}
+                        disabled={!currentQuery?.sort?.column}
+                        onchange={(event) =>
+                            updateSort(
+                                currentQuery?.sort?.column || "",
+                                (event.target as HTMLSelectElement).value,
+                            )}
+                    >
+                        <option value="asc">Ascending</option>
+                        <option value="desc">Descending</option>
+                    </Select>
+
+                    <div class="flex flex-wrap gap-3">
                         <Button
                             variant="outline"
                             size="sm"
                             onclick={clearQueryControls}
                             disabled={!searchInput && activeFiltersCount === 0 && !currentQuery?.sort}
                         >
-                            Reset
+                            Reset Query
                         </Button>
                     </div>
-                </div>
+                {/snippet}
             </Card>
 
-            <Card title="Column Tools" class="border-2 border-slate-900">
-                {#if currentSchema.length === 0}
-                    <p class="text-slate-500 text-sm">Import a dataset to inspect columns.</p>
-                {:else}
-                    <div class="space-y-4">
-                        <label class="block">
-                            <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-                                Column
-                            </span>
-                            <select
-                                class="select select-bordered border-2 border-slate-900 rounded-none w-full mt-1"
-                                bind:value={toolColumnId}
-                            >
-                                {#each currentSchema as column}
-                                    <option value={column.id}>
-                                        {column.name}
-                                    </option>
-                                {/each}
-                            </select>
-                        </label>
+            <Card
+                eyebrow="Column Tools"
+                title={toolColumn ? toolColumn.name : "Column"}
+                subtitle="Inspect schema metadata and apply filters for the selected column."
+            >
+                {#snippet children()}
+                    {#if currentSchema.length === 0}
+                        <EmptyState
+                            title="No Schema Loaded"
+                            description="Import a dataset to inspect columns and build filters."
+                            icon="view_column"
+                            class="min-h-[14rem]"
+                        />
+                    {:else if toolColumn}
+                        <Select
+                            label="Column"
+                            value={toolColumnId || ""}
+                            onchange={(event) =>
+                                (toolColumnId = (
+                                    event.target as HTMLSelectElement
+                                ).value)}
+                        >
+                            {#each currentSchema as column}
+                                <option value={column.id}>{column.name}</option>
+                            {/each}
+                        </Select>
 
-                        {#if toolColumn}
-                            <div class="grid grid-cols-2 gap-3 text-sm">
-                                <div class="border border-slate-200 p-3">
-                                    <div class="text-[11px] uppercase tracking-wide font-black text-slate-500">
-                                        Type
-                                    </div>
-                                    <div class="mt-1 text-slate-900">
-                                        {toolColumn.data_type}
-                                    </div>
-                                </div>
-                                <div class="border border-slate-200 p-3">
-                                    <div class="text-[11px] uppercase tracking-wide font-black text-slate-500">
-                                        Unique
-                                    </div>
-                                    <div class="mt-1 text-slate-900">
-                                        {toolColumn.unique_count}
-                                    </div>
-                                </div>
-                                <div class="border border-slate-200 p-3">
-                                    <div class="text-[11px] uppercase tracking-wide font-black text-slate-500">
-                                        Nullable
-                                    </div>
-                                    <div class="mt-1 text-slate-900">
-                                        {toolColumn.nullable ? "Yes" : "No"}
-                                    </div>
-                                </div>
-                                <div class="border border-slate-200 p-3">
-                                    <div class="text-[11px] uppercase tracking-wide font-black text-slate-500">
-                                        Null %
-                                    </div>
-                                    <div class="mt-1 text-slate-900">
-                                        {toolColumn.null_percentage.toFixed(1)}%
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="space-y-3 border-t border-slate-200 pt-4">
-                                <div class="flex items-center justify-between">
-                                    <div class="text-xs font-black uppercase tracking-wide text-slate-500">
-                                        Filters for {toolColumn.name}
-                                    </div>
-                                    <div class="text-xs font-mono text-slate-500">
-                                        {filterSummary(toolColumn.id)} active
-                                    </div>
-                                </div>
-
-                                {#if toolColumn.data_type === "number"}
-                                    <input
-                                        class="input input-bordered border-2 border-slate-900 rounded-none w-full"
-                                        type="number"
-                                        placeholder="Exact value"
-                                        value={toolColumnFilterState.exact || ""}
-                                        oninput={(event) =>
-                                            updateFilter(
-                                                toolColumn.id,
-                                                "exact",
-                                                (
-                                                    event.target as HTMLInputElement
-                                                ).value,
-                                            )}
-                                    />
-                                    <div class="grid grid-cols-2 gap-2">
-                                        <input
-                                            class="input input-bordered border-2 border-slate-900 rounded-none w-full"
-                                            type="number"
-                                            placeholder="Min"
-                                            value={toolColumnFilterState.min || ""}
-                                            oninput={(event) =>
-                                                updateFilter(
-                                                    toolColumn.id,
-                                                    "min",
-                                                    (
-                                                        event.target as HTMLInputElement
-                                                    ).value,
-                                                )}
-                                        />
-                                        <input
-                                            class="input input-bordered border-2 border-slate-900 rounded-none w-full"
-                                            type="number"
-                                            placeholder="Max"
-                                            value={toolColumnFilterState.max || ""}
-                                            oninput={(event) =>
-                                                updateFilter(
-                                                    toolColumn.id,
-                                                    "max",
-                                                    (
-                                                        event.target as HTMLInputElement
-                                                    ).value,
-                                                )}
-                                        />
-                                    </div>
-                                {:else if toolColumn.data_type === "boolean"}
-                                    <select
-                                        class="select select-bordered border-2 border-slate-900 rounded-none w-full"
-                                        value={toolColumnFilterState.bool || ""}
-                                        onchange={(event) =>
-                                            updateFilter(
-                                                toolColumn.id,
-                                                "bool",
-                                                (
-                                                    event.target as HTMLSelectElement
-                                                ).value,
-                                            )}
-                                    >
-                                        <option value="">Any</option>
-                                        <option value="true">true</option>
-                                        <option value="false">false</option>
-                                    </select>
-                                {:else if toolColumn.data_type === "date"}
-                                    <div class="grid grid-cols-2 gap-2">
-                                        <input
-                                            class="input input-bordered border-2 border-slate-900 rounded-none w-full"
-                                            type="date"
-                                            value={toolColumnFilterState.from || ""}
-                                            oninput={(event) =>
-                                                updateFilter(
-                                                    toolColumn.id,
-                                                    "from",
-                                                    (
-                                                        event.target as HTMLInputElement
-                                                    ).value,
-                                                )}
-                                        />
-                                        <input
-                                            class="input input-bordered border-2 border-slate-900 rounded-none w-full"
-                                            type="date"
-                                            value={toolColumnFilterState.to || ""}
-                                            oninput={(event) =>
-                                                updateFilter(
-                                                    toolColumn.id,
-                                                    "to",
-                                                    (
-                                                        event.target as HTMLInputElement
-                                                    ).value,
-                                                )}
-                                        />
-                                    </div>
-                                {:else}
-                                    <input
-                                        class="input input-bordered border-2 border-slate-900 rounded-none w-full"
-                                        placeholder="Contains"
-                                        value={toolColumnFilterState.value || ""}
-                                        oninput={(event) =>
-                                            updateFilter(
-                                                toolColumn.id,
-                                                "value",
-                                                (
-                                                    event.target as HTMLInputElement
-                                                ).value,
-                                            )}
-                                    />
-                                    <input
-                                        class="input input-bordered border-2 border-slate-900 rounded-none w-full"
-                                        placeholder="Exact"
-                                        value={toolColumnFilterState.exact || ""}
-                                        oninput={(event) =>
-                                            updateFilter(
-                                                toolColumn.id,
-                                                "exact",
-                                                (
-                                                    event.target as HTMLInputElement
-                                                ).value,
-                                            )}
-                                    />
-                                {/if}
-
-                                {#if toolColumn.sample_values.length > 0}
-                                    <div>
-                                        <div class="text-[11px] uppercase tracking-wide font-black text-slate-500 mb-2">
-                                            Sample Values
-                                        </div>
-                                        <div class="flex flex-wrap gap-2">
-                                            {#each toolColumn.sample_values as value}
-                                                <span class="px-2 py-1 border border-slate-200 text-xs font-mono bg-slate-50">
-                                                    {value}
-                                                </span>
-                                            {/each}
-                                        </div>
-                                    </div>
-                                {/if}
-                            </div>
-                        {/if}
-                    </div>
-                {/if}
-            </Card>
-
-            <Card title="Cell Editor" class="border-2 border-slate-900">
-                {#if !activeRow || !activeColumn}
-                    <p class="text-slate-500 text-sm">
-                        Select a cell in the sheet to edit it here.
-                    </p>
-                {:else}
-                    <div class="space-y-4">
                         <div class="grid grid-cols-2 gap-3 text-sm">
                             <div class="border border-slate-200 p-3">
-                                <div class="text-[11px] uppercase tracking-wide font-black text-slate-500">
+                                <div class="text-[11px] uppercase tracking-[0.14em] font-black text-slate-500">
+                                    Type
+                                </div>
+                                <div class="mt-1 text-slate-900">{toolColumn.data_type}</div>
+                            </div>
+                            <div class="border border-slate-200 p-3">
+                                <div class="text-[11px] uppercase tracking-[0.14em] font-black text-slate-500">
+                                    Unique
+                                </div>
+                                <div class="mt-1 text-slate-900">{toolColumn.unique_count}</div>
+                            </div>
+                            <div class="border border-slate-200 p-3">
+                                <div class="text-[11px] uppercase tracking-[0.14em] font-black text-slate-500">
+                                    Nullable
+                                </div>
+                                <div class="mt-1 text-slate-900">{toolColumn.nullable ? "Yes" : "No"}</div>
+                            </div>
+                            <div class="border border-slate-200 p-3">
+                                <div class="text-[11px] uppercase tracking-[0.14em] font-black text-slate-500">
+                                    Null %
+                                </div>
+                                <div class="mt-1 text-slate-900">
+                                    {toolColumn.null_percentage.toFixed(1)}%
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-slate-200 p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="text-[11px] uppercase tracking-[0.14em] font-black text-slate-500">
+                                    Filters
+                                </div>
+                                <div class="text-xs font-mono text-slate-500">
+                                    {filterSummary(toolColumn.id)} active
+                                </div>
+                            </div>
+
+                            {#if toolColumn.data_type === "number"}
+                                <Input
+                                    label="Exact"
+                                    type="number"
+                                    value={toolColumnFilterState.exact || ""}
+                                    oninput={(event) =>
+                                        updateFilter(
+                                            toolColumn.id,
+                                            "exact",
+                                            (event.target as HTMLInputElement).value,
+                                        )}
+                                />
+                                <div class="grid grid-cols-2 gap-3">
+                                    <Input
+                                        label="Min"
+                                        type="number"
+                                        value={toolColumnFilterState.min || ""}
+                                        oninput={(event) =>
+                                            updateFilter(
+                                                toolColumn.id,
+                                                "min",
+                                                (event.target as HTMLInputElement).value,
+                                            )}
+                                    />
+                                    <Input
+                                        label="Max"
+                                        type="number"
+                                        value={toolColumnFilterState.max || ""}
+                                        oninput={(event) =>
+                                            updateFilter(
+                                                toolColumn.id,
+                                                "max",
+                                                (event.target as HTMLInputElement).value,
+                                            )}
+                                    />
+                                </div>
+                            {:else if toolColumn.data_type === "boolean"}
+                                <Select
+                                    label="Boolean Filter"
+                                    value={toolColumnFilterState.bool || ""}
+                                    onchange={(event) =>
+                                        updateFilter(
+                                            toolColumn.id,
+                                            "bool",
+                                            (event.target as HTMLSelectElement).value,
+                                        )}
+                                >
+                                    <option value="">Any</option>
+                                    <option value="true">true</option>
+                                    <option value="false">false</option>
+                                </Select>
+                            {:else if toolColumn.data_type === "date"}
+                                <div class="grid grid-cols-2 gap-3">
+                                    <Input
+                                        label="From"
+                                        type="date"
+                                        value={toolColumnFilterState.from || ""}
+                                        oninput={(event) =>
+                                            updateFilter(
+                                                toolColumn.id,
+                                                "from",
+                                                (event.target as HTMLInputElement).value,
+                                            )}
+                                    />
+                                    <Input
+                                        label="To"
+                                        type="date"
+                                        value={toolColumnFilterState.to || ""}
+                                        oninput={(event) =>
+                                            updateFilter(
+                                                toolColumn.id,
+                                                "to",
+                                                (event.target as HTMLInputElement).value,
+                                            )}
+                                    />
+                                </div>
+                            {:else}
+                                <Input
+                                    label="Contains"
+                                    value={toolColumnFilterState.value || ""}
+                                    oninput={(event) =>
+                                        updateFilter(
+                                            toolColumn.id,
+                                            "value",
+                                            (event.target as HTMLInputElement).value,
+                                        )}
+                                />
+                                <Input
+                                    label="Exact"
+                                    value={toolColumnFilterState.exact || ""}
+                                    oninput={(event) =>
+                                        updateFilter(
+                                            toolColumn.id,
+                                            "exact",
+                                            (event.target as HTMLInputElement).value,
+                                        )}
+                                />
+                            {/if}
+
+                            {#if toolColumn.sample_values.length > 0}
+                                <div>
+                                    <div class="text-[11px] uppercase tracking-[0.14em] font-black text-slate-500 mb-2">
+                                        Sample Values
+                                    </div>
+                                    <div class="flex flex-wrap gap-2">
+                                        {#each toolColumn.sample_values as value}
+                                            <span class="px-2 py-1 border border-slate-200 text-xs font-mono bg-slate-50">
+                                                {value}
+                                            </span>
+                                        {/each}
+                                    </div>
+                                </div>
+                            {/if}
+                        </div>
+                    {/if}
+                {/snippet}
+            </Card>
+
+            <Card
+                eyebrow="Cell Editor"
+                title={activeColumn ? `${activeColumn.name}` : "Select A Cell"}
+                subtitle="Cell edits are committed through the backend and reflected on the next page refresh."
+            >
+                {#snippet children()}
+                    {#if !activeRow || !activeColumn}
+                        <EmptyState
+                            title="No Cell Selected"
+                            description="Select a cell in the sheet to edit it here."
+                            icon="edit_note"
+                            class="min-h-[14rem]"
+                        />
+                    {:else}
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div class="border border-slate-200 p-3">
+                                <div class="text-[11px] uppercase tracking-[0.14em] font-black text-slate-500">
                                     Row
                                 </div>
                                 <div class="mt-1 font-mono text-slate-900">
@@ -1355,39 +1323,34 @@
                                 </div>
                             </div>
                             <div class="border border-slate-200 p-3">
-                                <div class="text-[11px] uppercase tracking-wide font-black text-slate-500">
+                                <div class="text-[11px] uppercase tracking-[0.14em] font-black text-slate-500">
                                     Column
                                 </div>
-                                <div class="mt-1 text-slate-900">
-                                    {activeColumn.name}
-                                </div>
+                                <div class="mt-1 text-slate-900">{activeColumn.name}</div>
                             </div>
                         </div>
 
                         {#if activeColumn.data_type === "boolean"}
-                            <select
-                                class="select select-bordered border-2 border-slate-900 rounded-none w-full"
-                                bind:value={editorValue}
-                            >
+                            <Select label="Value" bind:value={editorValue}>
                                 <option value="">Empty</option>
                                 <option value="true">true</option>
                                 <option value="false">false</option>
-                            </select>
+                            </Select>
                         {:else}
-                            <input
-                                class="input input-bordered border-2 border-slate-900 rounded-none w-full"
+                            <Input
+                                label="Value"
                                 type={inputType(activeColumn)}
                                 bind:value={editorValue}
                             />
                         {/if}
 
-                        <div class="flex gap-2">
+                        <div class="flex flex-wrap gap-3">
                             <Button
                                 variant="primary"
                                 onclick={saveSelectedCell}
                                 disabled={!currentFileId}
                             >
-                                <Icon name="save" class="mr-2" />
+                                <Icon name="save" />
                                 Save Cell
                             </Button>
                             <Button
@@ -1398,51 +1361,55 @@
                                 Reset
                             </Button>
                         </div>
-                    </div>
-                {/if}
+                    {/if}
+                {/snippet}
             </Card>
 
-            <Card title="Add Row" class="border-2 border-slate-900">
-                {#if currentSchema.length === 0}
-                    <p class="text-slate-500 text-sm">Import a dataset to add rows.</p>
-                {:else}
-                    <div class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
-                        {#each currentSchema as column}
-                            <label class="block">
-                                <span class="text-xs font-bold uppercase tracking-wide text-slate-500">
-                                    {column.name}
-                                </span>
+            <Card
+                eyebrow="Add Row"
+                title="Insert New Row"
+                subtitle="Create a new row in the active backend session."
+            >
+                {#snippet children()}
+                    {#if currentSchema.length === 0}
+                        <EmptyState
+                            title="No Dataset Ready"
+                            description="Import a dataset before inserting rows."
+                            icon="playlist_add"
+                            class="min-h-[14rem]"
+                        />
+                    {:else}
+                        <div class="max-h-[420px] overflow-y-auto pr-1 grid grid-cols-1 gap-4">
+                            {#each currentSchema as column}
                                 {#if column.data_type === "boolean"}
-                                    <select
-                                        class="select select-bordered border-2 border-slate-900 rounded-none w-full mt-1"
+                                    <Select
+                                        label={column.name}
                                         bind:value={newRowValues[column.id]}
                                     >
                                         <option value="">Empty</option>
                                         <option value="true">true</option>
                                         <option value="false">false</option>
-                                    </select>
+                                    </Select>
                                 {:else}
-                                    <input
-                                        class="input input-bordered border-2 border-slate-900 rounded-none w-full mt-1"
+                                    <Input
+                                        label={column.name}
                                         type={inputType(column)}
                                         bind:value={newRowValues[column.id]}
                                     />
                                 {/if}
-                            </label>
-                        {/each}
-                    </div>
-                    <div class="mt-4">
+                            {/each}
+                        </div>
                         <Button
                             variant="primary"
-                            block
+                            block={true}
                             onclick={addRow}
                             disabled={!currentFileId}
                         >
-                            <Icon name="add" class="mr-2" />
+                            <Icon name="add" />
                             Insert Row
                         </Button>
-                    </div>
-                {/if}
+                    {/if}
+                {/snippet}
             </Card>
         </div>
     </div>

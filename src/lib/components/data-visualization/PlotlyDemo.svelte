@@ -400,7 +400,6 @@
 		<div class="chart-card bg-white border-2 border-slate-900 group">
 			<div class="p-3 border-b-2 border-slate-900 bg-slate-50 flex justify-between items-center group-hover:bg-yellow-400 transition-colors">
 				<h3 class="text-xs font-mono font-bold text-slate-900 uppercase tracking-widest">Revenue_Trend_Analysis</h3>
-				<span class="text-[10px] font-mono text-slate-400">[0x_REVN]</span>
 			</div>
 			<div class="p-4 h-[350px]">
 				<div
@@ -414,7 +413,6 @@
 		<div class="chart-card bg-white border-2 border-slate-900 group">
 			<div class="p-3 border-b-2 border-slate-900 bg-slate-50 flex justify-between items-center group-hover:bg-yellow-400 transition-colors">
 				<h3 class="text-xs font-mono font-bold text-slate-900 uppercase tracking-widest">Sales_By_Category</h3>
-				<span class="text-[10px] font-mono text-slate-400">[0x_SLSC]</span>
 			</div>
 			<div class="p-4 h-[350px]">
 				<div class="w-full h-full" id="category-chart"></div>
@@ -424,7 +422,6 @@
 		<div class="chart-card bg-white border-2 border-slate-900 group">
 			<div class="p-3 border-b-2 border-slate-900 bg-slate-50 flex justify-between items-center group-hover:bg-yellow-400 transition-colors">
 				<h3 class="text-xs font-mono font-bold text-slate-900 uppercase tracking-widest">Regional_Distribution</h3>
-				<span class="text-[10px] font-mono text-slate-400">[0x_REGN]</span>
 			</div>
 			<div class="p-4 h-[350px]">
 				<div class="w-full h-full" id="regional-chart"></div>
@@ -434,7 +431,6 @@
 		<div class="chart-card bg-white border-2 border-slate-900 group">
 			<div class="p-3 border-b-2 border-slate-900 bg-slate-50 flex justify-between items-center group-hover:bg-yellow-400 transition-colors">
 				<h3 class="text-xs font-mono font-bold text-slate-900 uppercase tracking-widest">Monthly_Order_Volume</h3>
-				<span class="text-[10px] font-mono text-slate-400">[0x_ORDR]</span>
 			</div>
 			<div class="p-4 h-[350px]">
 				<div class="w-full h-full" id="orders-chart"></div>

@@ -1495,7 +1495,7 @@
 
 <div class="h-full flex flex-col gap-6">
     <!-- Top Bar: System Status -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
         <div class="bg-white p-4 border-2 border-slate-900 flex items-center justify-between relative overflow-hidden">
             <div class="flex items-center gap-3 relative z-10">
                 <div class="p-2 bg-emerald-100 text-emerald-700 border border-emerald-200">
@@ -1518,37 +1518,9 @@
                 </div>
                 <div>
                     <p class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest">
-                        Active_Streams
+                        Files_Loaded
                     </p>
-                    <p class="text-xs font-mono font-black text-slate-900 uppercase">{files.length}_OBJECTS</p>
-                </div>
-            </div>
-            <div class="absolute -right-2 -bottom-2 w-8 h-8 bg-slate-100 rotate-45"></div>
-        </div>
-
-        <div class="bg-white p-4 border-2 border-slate-900 flex items-center justify-between relative overflow-hidden">
-            <div class="flex items-center gap-3 relative z-10">
-                <div class="p-2 bg-indigo-100 text-indigo-700 border border-indigo-200">
-                    <span class="material-symbols-outlined text-lg">memory</span>
-                </div>
-                <div>
-                    <p class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest">
-                        Compute_Load
-                    </p>
-                    <p class="text-xs font-mono font-black text-slate-900 uppercase">Optimal_0.42</p>
-                </div>
-            </div>
-            <div class="absolute -right-2 -bottom-2 w-8 h-8 bg-slate-100 rotate-45"></div>
-        </div>
-
-        <div class="bg-white p-4 border-2 border-slate-900 flex items-center justify-between relative overflow-hidden">
-            <div class="flex items-center gap-3 relative z-10">
-                <div class="p-2 bg-slate-100 text-slate-700 border border-slate-200">
-                    <span class="material-symbols-outlined text-lg">info</span>
-                </div>
-                <div>
-                    <p class="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest">Kernel_Ver</p>
-                    <p class="text-xs font-mono font-black text-slate-900">7.8.5_FLAT</p>
+                    <p class="text-xs font-mono font-black text-slate-900 uppercase">{files.length} Files</p>
                 </div>
             </div>
             <div class="absolute -right-2 -bottom-2 w-8 h-8 bg-slate-100 rotate-45"></div>

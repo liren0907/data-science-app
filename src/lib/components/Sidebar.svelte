@@ -32,7 +32,7 @@
         {#if $sidebarExpanded}
             <div class="flex items-center gap-2 overflow-hidden">
                 <h2 class="font-black text-sm tracking-widest uppercase italic truncate">
-                    Inferencer Registry
+                    Data Science
                 </h2>
             </div>
         {/if}

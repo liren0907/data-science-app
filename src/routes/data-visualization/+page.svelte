@@ -80,22 +80,18 @@
 </script>
 
 <svelte:head>
-    <title>Data Visualization - AI Surveillance System</title>
+    <title>Data Visualization - Data Science App</title>
 </svelte:head>
 
 <div class="p-6 max-w-7xl mx-auto space-y-8 font-sans">
-    <!-- Page Header: Control Center Style -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b-2 border-slate-900 pb-6 relative">
-        <div class="absolute -top-2 -left-2 text-[10px] font-mono text-slate-400 select-none">[SEC:02 // VIZ_KERNEL]</div>
-        
+    <!-- Page Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b-2 border-slate-900 pb-6">
         <div class="space-y-1">
             <h1 class="text-4xl font-black text-slate-900 tracking-tighter uppercase italic">
                 Data <span class="text-yellow-500">Visualization</span>
             </h1>
             <div class="flex items-center gap-3 text-[10px] font-mono uppercase tracking-widest text-slate-500">
                 <span class="bg-slate-900 text-white px-1.5 py-0.5">Live_Feed</span>
-                <span class="w-1.5 h-1.5 bg-emerald-500 animate-pulse"></span>
-                <span>System_Stable_0xf72</span>
             </div>
         </div>
 
@@ -108,7 +104,7 @@
                     : 'text-slate-500 hover:bg-slate-300'}"
                 on:click={() => switchTab("plotly")}
             >
-                Biz_Analytics
+                Plotly
             </button>
             <button
                 class="px-6 py-2 text-xs font-bold uppercase tracking-widest border-l-2 border-slate-900 transition-all duration-100
@@ -117,7 +113,7 @@
                     : 'text-slate-500 hover:bg-slate-300'}"
                 on:click={() => switchTab("d3")}
             >
-                Sci_Research
+                D3
             </button>
         </div>
     </div>
